@@ -138,11 +138,15 @@ class SpeechPackTest {
         // Every language the app knows can be installed as a pack (the lite APK needs that).
         assertEquals(SpeechLang.entries.toSet(), langs.toSet())
         assertTrue(SpeechPacks.catalog.all { it.sha256.length == 64 && it.releaseTag.startsWith("speech-packs-") })
-        // Unit tests run the full build: Russian, English and Turkish are inside, the rest need a pack.
+        // Unit tests run the full build: Russian, English, Turkish and Chinese are inside.
         assertFalse(SpeechPacks.needsPack(SpeechLang.RU))
+        assertFalse(SpeechPacks.needsPack(SpeechLang.EN))
+        assertFalse(SpeechPacks.needsPack(SpeechLang.TR))
+        assertFalse(SpeechPacks.needsPack(SpeechLang.ZH))
+        assertTrue(SpeechLang.ZH.rules != null)
         assertTrue(SpeechPacks.needsPack(SpeechLang.PT))
         assertTrue(SpeechPacks.needsPack(SpeechLang.AR))
-        assertEquals(11, SpeechPacks.offered.size)
+        assertEquals(10, SpeechPacks.offered.size)
         assertTrue(SpeechPacks.downloadUrl(SpeechPacks.forLang(SpeechLang.RU)!!).endsWith("/speech-packs-2/suflyor-speech-ru-1.zip"))
     }
 

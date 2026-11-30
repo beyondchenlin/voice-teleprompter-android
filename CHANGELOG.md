@@ -2,7 +2,19 @@
 
 All notable changes to Suflyor. Versions follow `versionName` in `app/build.gradle.kts`; each release's notes are taken from its section here.
 
-## Unreleased
+## 1.0.0 — 2026-11-30
+
+首个 BK（品牌）中文增强版，基于上游提交 `11afe3f`，使用独立包标识和自有签名。
+
+- 增加完整中文界面和中文示例稿，保留原有界面语言与十四种语音语言。
+- 完整安装包内置中文离线模型，保留俄语、英语、土耳其语内置模型与其他语音包导入；精简版继续不含模型。
+- 增加中文数字、日期、时间、百分比、货币和单位读法，维持屏幕原文与高亮位置映射。
+- 增加中文断句、局部跟随和保守的回读确认；暂停、换稿及手动定位清理旧候选。
+- 增加带唤醒词的重启口令及独立开关，关闭后按普通稿件内容处理。
+- 加强音频帧代次检查，防止手动跳转或切换稿件后的旧音频污染新识别片段。
+- 保留原项目许可、作者署名、第三方声明及中文对齐模块的原始许可。
+
+## Upstream Unreleased
 
 - **Window width sideways.** With the phone turned to landscape the window over the camera took 46% of the screen, so long lines broke after two or three words. Now its width goes from 28% to 100%: "Aa" → Width right over the camera (in landscape it stands where Lines is in portrait), or Settings → Window over the camera. Portrait and the number of lines don't change.
 - **Speech pack: Arabic (Egyptian)**, 253 MB, contributed by @emamm1. Follows Egyptian colloquial Arabic and Modern Standard Arabic; Auto recognizes Arabic letters.

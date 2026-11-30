@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">BK 提词器</string>
+    <string name="a11y_label">BK 提词器：悬浮窗与语音</string>
+    <string name="a11y_description">用于在相机画面上方显示提词，并在其他应用录制视频时保持语音跟随。仅在提词期间运行：读取前台应用名称用于日志，并接收你在设置中指定的音量键、蓝牙遥控器和键盘按键。不读取屏幕内容。语音识别完全在本机完成，应用不访问网络。</string>
+</resources>

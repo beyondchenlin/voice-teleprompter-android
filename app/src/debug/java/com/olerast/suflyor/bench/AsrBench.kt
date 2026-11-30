@@ -27,20 +27,22 @@ import java.util.concurrent.atomic.AtomicBoolean
  * Debug builds only: runs the recognizer (and, with a script, the tracker) over a WAV file as fast as it can.
  *
  *     adb push take.wav take.txt /data/local/tmp/
- *     adb shell run-as com.olerast.suflyor.debug cp /data/local/tmp/take.wav /data/local/tmp/take.txt files/
- *     adb shell am broadcast -n com.olerast.suflyor.debug/com.olerast.suflyor.bench.AsrBench -a com.olerast.suflyor.BENCH \
+ *     adb shell run-as com.beyondchenlin.teleprompter.debug cp /data/local/tmp/take.wav /data/local/tmp/take.txt files/
+ *     adb shell am broadcast -n com.beyondchenlin.teleprompter.debug/com.olerast.suflyor.bench.AsrBench -a com.olerast.suflyor.BENCH \
  *         --es wav take.wav --es lang en [--es script take.txt] [--ez hotwords true|false]
  *     adb logcat -s SuflyorBench
  *
  * The WAV is 16-bit PCM, mono or stereo (channels are averaged), at any rate: sherpa-onnx resamples to 16 kHz.
  * It is fed in 100 ms chunks, then 1.5 s of silence closes the last utterance. Reported: model load time, real-time
  * factor, audio time of the first non-empty partial, the recognized text; with a script, the tracker is driven exactly
- * like SessionEngine (last 16 final words + the current partial) and the log gives the final position against the
+ * like SessionEngine (raw utterance and final flag for Chinese; language-sized final history plus the current partial
+ * for the other languages), and the log gives the final position against the
  * script's spoken words and the updates where new words were heard but the position did not move ("lagged").
  * Hotwords follow the app setting unless --ez hotwords is given; with a script they are the script's words.
+ * Chinese voice-command hints and tracking use the same app switch for built-in and external models.
  *
  * A background broadcast must finish within a minute: after [BROADCAST_BUDGET_MS] the broadcast is released and the
- * run goes on only while the app process stays awake, so keep Suflyor dev open for long files.
+ * run goes on only while the app process stays awake, so keep the development app open for long files.
  */
 class AsrBench : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
@@ -78,11 +80,12 @@ class AsrBench : BroadcastReceiver() {
             return
         }
         val hot = if (intent.hasExtra("hotwords")) intent.getBooleanExtra("hotwords", true) else App.instance.settings.useHotwords
+        val commands = lang == SpeechLang.ZH && App.instance.settings.chineseVoiceCommands
         val wav = readWav(fileIn(context, wavName))
         val audioSec = wav.samples.size.toDouble() / wav.sampleRate
         log(
-            "wav $wavName: %.1f s, %d Hz, %d ch; lang %s, hotwords %s"
-                .format(Locale.ROOT, audioSec, wav.sampleRate, wav.channels, lang.code, hot),
+            "wav $wavName: %.1f s, %d Hz, %d ch; lang %s, hotwords %s, voice commands %s"
+                .format(Locale.ROOT, audioSec, wav.sampleRate, wav.channels, lang.code, hot, commands),
         )
 
         val t0 = SystemClock.elapsedRealtime()
@@ -92,8 +95,8 @@ class AsrBench : BroadcastReceiver() {
         val asr = intent.getStringExtra("model")?.let { name ->
             val dir = File(context.filesDir, name)
             require(dir.isDirectory) { "$name: no such folder in filesDir" }
-            SherpaAsr.createFromFiles(dir, lang, name, type, hot)
-        } ?: SherpaAsr.create(context, lang, hot)
+            SherpaAsr.createFromFiles(dir, lang, name, type, hot, commands)
+        } ?: SherpaAsr.create(context, lang, hot, commands)
         log("init ${SystemClock.elapsedRealtime() - t0} ms: ${asr.description}")
         try {
             val model = doc?.let { ScriptLayout.build(it, phraseMode = true, lang = lang) }
@@ -102,15 +105,17 @@ class AsrBench : BroadcastReceiver() {
                 asr.setBiasWords(bias)
                 log("script $scriptName: ${model.spokenTokens} spoken words, ${bias.size} bias words")
             }
-            Run(asr.lang, model).feed(asr, wav, audioSec)
+            Run(asr.lang, model, commands).feed(asr, wav, audioSec)
         } finally {
             asr.release()
         }
     }
 
     /** One pass over the audio: what SessionEngine.onAsr does with every recognizer update, plus the statistics. */
-    private class Run(private val lang: SpeechLang, model: ScriptModel?) {
-        private val tracker = model?.let { ScriptTracker(it.tokens, it.lang) }
+    private class Run(private val lang: SpeechLang, model: ScriptModel?, voiceCommands: Boolean) {
+        private val tracker = model?.let {
+            ScriptTracker(it.tokens, it.lang, voiceCommandsEnabled = voiceCommands)
+        }
         private val finalWords = ArrayDeque<String>()
         private var partialWords: List<String> = emptyList()
         private val finals = StringBuilder()
@@ -166,7 +171,8 @@ class AsrBench : BroadcastReceiver() {
             val t = tracker ?: return
             val heard = finalCount + partialWords.size
             val before = t.position
-            val u = t.onHypothesis(finalWords.toList() + partialWords)
+            val u = if (lang == SpeechLang.ZH) t.onTranscript(upd.text, upd.isFinal, (atSec * 1000).toLong())
+                else t.onHypothesis(finalWords.toList() + partialWords)
             updates++
             if (u.moved && u.reason != "follow") {
                 log(

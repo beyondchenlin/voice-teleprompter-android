@@ -26,8 +26,8 @@
     <string name="camera_target_camera">Kamera</string>
     <string name="camera_target_window_only">Yalnızca pencere</string>
 
-    <string name="start_problem_no_host">Suflyor erişilebilirlik hizmetini açın veya diğer uygulamaların üzerinde gösterilmesine izin verin</string>
-    <string name="start_problem_window_failed">Suflyor penceresi gösterilemedi. Suflyor erişilebilirlik hizmetini kontrol edin.</string>
+    <string name="start_problem_no_host">BK 提词器 erişilebilirlik hizmetini açın veya diğer uygulamaların üzerinde gösterilmesine izin verin</string>
+    <string name="start_problem_window_failed">BK 提词器 penceresi gösterilemedi. BK 提词器 erişilebilirlik hizmetini kontrol edin.</string>
 
     <string name="speech_lang_auto">Otomatik</string>
 </resources>

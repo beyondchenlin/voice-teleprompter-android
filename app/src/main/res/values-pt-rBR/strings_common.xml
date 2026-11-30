@@ -26,8 +26,8 @@
     <string name="camera_target_camera">Câmera</string>
     <string name="camera_target_window_only">Só a janela</string>
 
-    <string name="start_problem_no_host">Ative o serviço de acessibilidade do Suflyor ou permita a exibição sobre outros apps</string>
-    <string name="start_problem_window_failed">Não foi possível mostrar a janela do Suflyor. Verifique o serviço de acessibilidade do Suflyor.</string>
+    <string name="start_problem_no_host">Ative o serviço de acessibilidade do BK 提词器 ou permita a exibição sobre outros apps</string>
+    <string name="start_problem_window_failed">Não foi possível mostrar a janela do BK 提词器. Verifique o serviço de acessibilidade do BK 提词器.</string>
 
     <string name="speech_lang_auto">Automático</string>
 </resources>

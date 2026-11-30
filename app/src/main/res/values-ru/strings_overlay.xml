@@ -14,11 +14,11 @@
 
     <string name="overlay_toast_closed_a11y_off">Окно суфлёра закрыто: служба спецвозможностей выключена</string>
 
-    <string name="tile_label">Суфлёр</string>
+    <string name="tile_label">BK 提词器</string>
     <string name="tile_subtitle_listening">слушает</string>
 
-    <string name="notification_channel_session">Суфлёр работает</string>
-    <string name="notification_session_title">Суфлёр слушает</string>
+    <string name="notification_channel_session">BK 提词器 работает</string>
+    <string name="notification_session_title">BK 提词器 слушает</string>
     <string name="notification_session_text">Окно поверх приложений включено</string>
     <string name="notification_action_stop">Остановить</string>
 

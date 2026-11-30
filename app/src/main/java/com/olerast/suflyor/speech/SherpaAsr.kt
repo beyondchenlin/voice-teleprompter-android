@@ -10,6 +10,7 @@ import com.k2fsa.sherpa.onnx.OnlineRecognizerConfig
 import com.k2fsa.sherpa.onnx.OnlineStream
 import com.k2fsa.sherpa.onnx.OnlineTransducerModelConfig
 import com.olerast.suflyor.App
+import com.olerast.suflyor.script.ChineseVoiceCommands
 import com.olerast.suflyor.script.SpeechLang
 import com.olerast.suflyor.script.TurkishNorm
 
@@ -27,17 +28,25 @@ class SherpaAsr private constructor(
     override val lang: SpeechLang,
     override val description: String,
     override val hotwordsSetting: Boolean,
+    override val voiceCommandsSetting: Boolean = false,
 ) : AsrEngine {
-    private var stream: OnlineStream = recognizer.createStream()
-    private var hotwords = ""
+    private var hotwords = recognitionHotwords(lang, emptyList(), hotwordsSetting, voiceCommandsSetting)
+    private var stream: OnlineStream = if (hotwordsEnabled && hotwords.isNotEmpty()) {
+        recognizer.createStream(hotwords)
+    } else {
+        recognizer.createStream()
+    }
     private var hotwordsChanged = false
     private var lastText = ""
     private var released = false
 
     @Synchronized
-    override fun accept(samples: FloatArray, sampleRate: Int): AsrUpdate? {
+    override fun accept(samples: FloatArray, sampleRate: Int): AsrUpdate? = accept(samples, sampleRate) { true }
+
+    @Synchronized
+    override fun accept(samples: FloatArray, sampleRate: Int, isCurrent: () -> Boolean): AsrUpdate? {
         // The engine may be swapped for another language while the audio thread still holds this one.
-        if (released) return null
+        if (released || !isCurrent()) return null
         if (hotwordsChanged) recreateStream()
         stream.acceptWaveform(samples, sampleRate)
         while (recognizer.isReady(stream)) recognizer.decode(stream)
@@ -56,15 +65,18 @@ class SherpaAsr private constructor(
     @Synchronized
     override fun setBiasWords(words: List<String>) {
         if (!hotwordsEnabled || released) return
-        hotwords = hotwordList(lang, words)
+        val next = recognitionHotwords(lang, words, hotwordsSetting, voiceCommandsSetting)
+        if (hotwords == next) return
+        hotwords = next
         hotwordsChanged = true
     }
 
     private fun recreateStream() {
-        stream.release()
         // Only a config that can encode hotwords gets them, and never an empty list (a script with no word the
         // model's vocabulary can spell): the plain stream is the one sherpa-onnx is tested with.
-        stream = if (hotwordsEnabled && hotwords.isNotEmpty()) recognizer.createStream(hotwords) else recognizer.createStream()
+        val next = if (hotwordsEnabled && hotwords.isNotEmpty()) recognizer.createStream(hotwords) else recognizer.createStream()
+        stream.release()
+        stream = next
         hotwordsChanged = false
         lastText = ""
     }
@@ -86,12 +98,18 @@ class SherpaAsr private constructor(
 
     companion object {
         /** @param hasBpeVocab the model ships a bpe.vocab, so script words can be encoded as hotwords. */
-        private class Model(val dir: String, val label: String, val hasBpeVocab: Boolean = true)
+        private class Model(
+            val dir: String,
+            val label: String,
+            val hasBpeVocab: Boolean = true,
+            val type: String = "zipformer2",
+        )
 
         private fun modelFor(lang: SpeechLang) = when (lang) {
             SpeechLang.RU -> Model("asr-ru", "Zipformer ru small int8")
             SpeechLang.EN -> Model("asr-en", "Zipformer en LibriSpeech 2023-06-26 int8")
             SpeechLang.TR -> Model("asr-tr", "Zipformer tr seda-v0.2-tiny c16 int8", hasBpeVocab = false)
+            SpeechLang.ZH -> Model("asr-zh", "Zipformer zh 14M 2023-02 int8", hasBpeVocab = false, type = "zipformer")
             else -> null
         }
 
@@ -99,12 +117,18 @@ class SherpaAsr private constructor(
          * Loads the model of [lang] from assets (a second or two; call it off the main thread).
          * @param hotwords boost script words ([setBiasWords]); the app setting unless a caller (the benchmark) overrides it.
          */
-        fun create(context: Context, lang: SpeechLang = SpeechLang.RU, hotwords: Boolean = App.instance.settings.useHotwords): SherpaAsr {
+        fun create(
+            context: Context,
+            lang: SpeechLang = SpeechLang.RU,
+            hotwords: Boolean = App.instance.settings.useHotwords,
+            voiceCommands: Boolean = lang == SpeechLang.ZH && App.instance.settings.chineseVoiceCommands,
+        ): SherpaAsr {
             // The lite APK has no models inside: every language, Russian too, comes from its speech pack.
-            val model = modelFor(lang)?.takeIf { SpeechPacks.isBundled(lang) } ?: return createFromPack(context, lang, hotwords)
+            val model = modelFor(lang)?.takeIf { SpeechPacks.isBundled(lang) } ?: return createFromPack(context, lang, hotwords, voiceCommands)
             val dir = model.dir
             // A model without a vocabulary can't encode hotwords: it runs as with the setting off.
             val bpe = hotwords && model.hasBpeVocab
+            val cjk = lang == SpeechLang.ZH && (hotwords || voiceCommands)
             val config = OnlineRecognizerConfig(
                 featConfig = FeatureConfig(sampleRate = 16000, featureDim = 80),
                 modelConfig = OnlineModelConfig(
@@ -116,8 +140,8 @@ class SherpaAsr private constructor(
                     tokens = "$dir/tokens.txt",
                     numThreads = 2,
                     provider = "cpu",
-                    modelType = "zipformer2",
-                    modelingUnit = if (bpe) "bpe" else "",
+                    modelType = model.type,
+                    modelingUnit = if (cjk) "cjkchar" else if (bpe) "bpe" else "",
                     bpeVocab = if (bpe) "$dir/bpe.vocab" else "",
                 ),
                 // Close an utterance after 0.8 s of silence following speech; the tracker keeps its own history anyway.
@@ -127,25 +151,30 @@ class SherpaAsr private constructor(
                     rule3 = EndpointRule(false, 0.0f, 12.0f),
                 ),
                 enableEndpoint = true,
-                decodingMethod = if (bpe) "modified_beam_search" else "greedy_search",
+                decodingMethod = if (bpe || cjk) "modified_beam_search" else "greedy_search",
                 maxActivePaths = 4,
                 hotwordsScore = 1.5f,
             )
             // sherpa-onnx 1.13.8 builds the BPE encoder for hotwords only under exactly these settings.
             val canEncodeHotwords = config.decodingMethod == "modified_beam_search" &&
-                config.modelConfig.modelingUnit == "bpe" && config.modelConfig.bpeVocab.isNotEmpty()
+                (cjk || (config.modelConfig.modelingUnit == "bpe" && config.modelConfig.bpeVocab.isNotEmpty()))
             val recognizer = OnlineRecognizer(assetManager = context.assets, config = config)
             val desc = "sherpa-onnx, ${model.label}, ${config.decodingMethod}" + if (canEncodeHotwords) ", script words" else ""
-            return SherpaAsr(recognizer, canEncodeHotwords, lang, desc, hotwords)
+            return SherpaAsr(recognizer, canEncodeHotwords, lang, desc, hotwords, lang == SpeechLang.ZH && voiceCommands)
         }
 
         /** The installed speech pack of [lang] (see [SpeechPacks]); [SpeechPackMissing] when there is none. */
-        fun createFromPack(context: Context, lang: SpeechLang, hotwords: Boolean = App.instance.settings.useHotwords): SherpaAsr {
+        fun createFromPack(
+            context: Context,
+            lang: SpeechLang,
+            hotwords: Boolean = App.instance.settings.useHotwords,
+            voiceCommands: Boolean = lang == SpeechLang.ZH && App.instance.settings.chineseVoiceCommands,
+        ): SherpaAsr {
             if (!SpeechPacks.isInstalled(context, lang)) throw SpeechPackMissing(lang)
             val model = SpeechPacks.manifest(context, lang)?.optJSONObject("model")
             val label = model?.optString("label").orEmpty().ifEmpty { "${lang.code} speech pack" }
             val type = model?.optString("type").orEmpty().ifEmpty { "zipformer2" }
-            return createFromFiles(SpeechPacks.dir(context, lang), lang, label, type, hotwords)
+            return createFromFiles(SpeechPacks.dir(context, lang), lang, label, type, hotwords, voiceCommands)
         }
 
         /**
@@ -159,9 +188,11 @@ class SherpaAsr private constructor(
             label: String,
             modelType: String = "zipformer2",
             hotwords: Boolean = false,
+            voiceCommands: Boolean = false,
         ): SherpaAsr {
             val vocab = java.io.File(dir, "bpe.vocab")
             val bpe = hotwords && vocab.isFile
+            val cjk = lang == SpeechLang.ZH && (hotwords || voiceCommands)
             fun pick(stem: String): String {
                 val files = dir.listFiles { f -> f.name.startsWith(stem) && f.name.endsWith(".onnx") }.orEmpty().sortedBy { it.name }
                 val file = files.firstOrNull { "int8" in it.name } ?: files.firstOrNull()
@@ -176,7 +207,7 @@ class SherpaAsr private constructor(
                     numThreads = 2,
                     provider = "cpu",
                     modelType = modelType,
-                    modelingUnit = if (bpe) "bpe" else "",
+                    modelingUnit = if (cjk) "cjkchar" else if (bpe) "bpe" else "",
                     bpeVocab = if (bpe) vocab.absolutePath else "",
                 ),
                 endpointConfig = EndpointConfig(
@@ -185,13 +216,14 @@ class SherpaAsr private constructor(
                     rule3 = EndpointRule(false, 0.0f, 12.0f),
                 ),
                 enableEndpoint = true,
-                decodingMethod = if (bpe) "modified_beam_search" else "greedy_search",
+                decodingMethod = if (bpe || cjk) "modified_beam_search" else "greedy_search",
                 maxActivePaths = 4,
                 hotwordsScore = 1.5f,
             )
             val recognizer = OnlineRecognizer(assetManager = null, config = config)
             val desc = "sherpa-onnx, $label, ${config.decodingMethod}" + if (bpe) ", script words" else ""
-            return SherpaAsr(recognizer, hotwordsEnabled = bpe, lang, desc, hotwordsSetting = hotwords)
+            return SherpaAsr(recognizer, hotwordsEnabled = bpe || cjk, lang, desc, hotwordsSetting = hotwords,
+                voiceCommandsSetting = lang == SpeechLang.ZH && voiceCommands)
         }
     }
 }
@@ -219,8 +251,19 @@ internal fun hotwordList(lang: SpeechLang, words: List<String>): String {
         SpeechLang.AR -> words.asSequence()
             .map { com.olerast.suflyor.script.WordNorm.AR.normalizeWord(it) }
             .filter { w -> w.length >= 3 && w.all { ch -> ch in '\u0621'..'\u064A' } }
+        SpeechLang.ZH -> words.asSequence()
+            .filter { w -> w.codePointCount(0, w.length) in 2..8 &&
+                w.codePoints().allMatch { Character.UnicodeScript.of(it) == Character.UnicodeScript.HAN } }
         // Speech packs ship no BPE vocabulary, so there is nothing to encode script words with.
         else -> emptySequence()
     }
     return usable.distinct().take(1500).joinToString("/")
+}
+
+/** Command bias and script hints can be switched independently; neither accepts decoder-control text from a script. */
+internal fun recognitionHotwords(lang: SpeechLang, words: List<String>, scriptHints: Boolean, voiceCommands: Boolean): String {
+    val script = if (scriptHints) hotwordList(lang, words).split('/').filter { it.isNotEmpty() } else emptyList()
+    if (lang != SpeechLang.ZH || !voiceCommands) return script.joinToString("/")
+    val commands = ChineseVoiceCommands.restartPhrases + "欧了"
+    return (script.filterNot { it in commands } + commands.map { "$it :3.0" }).joinToString("/")
 }

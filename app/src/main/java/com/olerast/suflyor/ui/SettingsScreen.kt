@@ -322,6 +322,7 @@ private fun VoicePage(onInstallSpeechPack: () -> Unit) {
     var lead by remember { mutableIntStateOf(s.leadWords) }
     var wordHighlight by remember { mutableStateOf(s.wordHighlight) }
     var hotwords by remember { mutableStateOf(s.useHotwords) }
+    var chineseCommands by remember { mutableStateOf(s.chineseVoiceCommands) }
     // Auto names the language it picked for the current script, so a wrong guess is visible here.
     // What the letters say, not the script's own choice: this hint explains what Auto does.
     val detected = remember(speechLang, app.scripts.layoutVersion) { SpeechLang.detect(app.scripts.document) }
@@ -368,6 +369,15 @@ private fun VoicePage(onInstallSpeechPack: () -> Unit) {
         hotwords = it
         s.useHotwords = it
         // The model is built with or without hints: reload it now, not at the next language change.
+        app.engine.onRecognizerSettingChanged()
+    }
+    ToggleRow(
+        stringResource(R.string.settings_chinese_commands_title),
+        stringResource(R.string.settings_chinese_commands_hint),
+        chineseCommands,
+    ) {
+        chineseCommands = it
+        s.chineseVoiceCommands = it
         app.engine.onRecognizerSettingChanged()
     }
     SpeechPacksSection(onInstallSpeechPack)
@@ -525,11 +535,13 @@ private fun AboutPage(onJournal: () -> Unit) {
     LinkRow(stringResource(R.string.settings_link_site), SITE_URL) { openUrl(context, SITE_URL) }
     LinkRow(stringResource(R.string.settings_link_code), REPO_URL) { openUrl(context, REPO_URL) }
     LinkRow(stringResource(R.string.settings_link_issue), stringResource(R.string.settings_link_issue_hint)) {
-        openUrl(context, "$REPO_URL/issues/new/choose")
+        // The fork has no issue tracker enabled; keep a working, explicit way to prepare a report.
+        onJournal()
     }
     LinkRow(stringResource(R.string.settings_link_donate), stringResource(R.string.settings_link_donate_hint)) {
-        openUrl(context, "$REPO_URL/blob/main/DONATE.md")
+        openUrl(context, "$UPSTREAM_URL/blob/main/DONATE.md")
     }
+    Hint(stringResource(R.string.settings_about_upstream))
     Hint(stringResource(R.string.settings_about_license))
     Hint(stringResource(R.string.settings_about_version, BuildConfig.VERSION_NAME))
 }
@@ -539,7 +551,8 @@ private fun AboutPage(onJournal: () -> Unit) {
 /** [com.olerast.suflyor.Settings.speechLang] value that picks the language from the script's alphabet. */
 private const val AUTO = "auto"
 
-private const val REPO_URL = "https://github.com/olerast67/voice-teleprompter-android"
+private const val REPO_URL = "https://github.com/beyondchenlin/voice-teleprompter-android"
+private const val UPSTREAM_URL = "https://github.com/olerast67/voice-teleprompter-android"
 private const val SITE_URL = "https://olerast67.github.io/voice-teleprompter-android/"
 
 /** Timed and sound scrolling speed, shared by Settings, the script screen, the floating window and the prompter. */

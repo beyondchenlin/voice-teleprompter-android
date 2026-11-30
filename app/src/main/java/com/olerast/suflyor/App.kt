@@ -67,6 +67,8 @@ class App : Application() {
 
 class Settings(context: Context) {
     private val prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
+    // Only defaults depend on the interface language. Existing choices are never replaced.
+    private val chineseDefaults = context.resources.configuration.locales[0].language == "zh"
 
     var audioSource: Int
         get() = prefs.getInt("audioSource", MediaRecorder.AudioSource.VOICE_RECOGNITION)
@@ -78,7 +80,7 @@ class Settings(context: Context) {
         get() = prefs.getBoolean("phraseMode", true)
         set(v) = prefs.edit().putBoolean("phraseMode", v).apply()
     var maxWords: Int
-        get() = prefs.getInt("maxWords", 7)
+        get() = prefs.getInt("maxWords", if (chineseDefaults) 14 else 7)
         set(v) = prefs.edit().putInt("maxWords", v).apply()
     var fontSp: Int
         get() = prefs.getInt("fontSp", 26)
@@ -94,6 +96,10 @@ class Settings(context: Context) {
     var useHotwords: Boolean
         get() = prefs.getBoolean("useHotwords", true)
         set(v) = prefs.edit().putBoolean("useHotwords", v).apply()
+    /** The explicit Mandarin wake phrase can return a Chinese script to its beginning. */
+    var chineseVoiceCommands: Boolean
+        get() = prefs.getBoolean("chineseVoiceCommands", true)
+        set(v) = prefs.edit().putBoolean("chineseVoiceCommands", v).apply()
     /** Compose state, not only a preference: the window, the script screen and Settings all show and change it. */
     private val wpmState = androidx.compose.runtime.mutableIntStateOf(prefs.getInt("autoScrollWpm", 130))
     var autoScrollWpm: Int
@@ -111,7 +117,7 @@ class Settings(context: Context) {
         get() = prefs.getInt("leadWords", 1)
         set(v) = prefs.edit().putInt("leadWords", v).apply()
     var wordHighlight: Boolean
-        get() = prefs.getBoolean("wordHighlight", false)
+        get() = prefs.getBoolean("wordHighlight", chineseDefaults)
         set(v) = prefs.edit().putBoolean("wordHighlight", v).apply()
 
     /** Background opacity of the floating window, percent. */
@@ -144,7 +150,8 @@ class Settings(context: Context) {
 
     /** Which app "Поверх камеры" opens: name of [com.olerast.suflyor.overlay.CameraTarget]. */
     var overlayTarget: String
-        get() = prefs.getString("overlayTarget", "INSTAGRAM") ?: "INSTAGRAM"
+        get() = prefs.getString("overlayTarget", if (chineseDefaults) "CAMERA" else "INSTAGRAM")
+            ?: if (chineseDefaults) "CAMERA" else "INSTAGRAM"
         set(v) = prefs.edit().putString("overlayTarget", v).apply()
 
     /** Hardware keys (volume, Bluetooth remote, ring, keyboard) control the prompter during a session. */

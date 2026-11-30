@@ -14,13 +14,13 @@
     <string name="overlay_status_error">hata</string>
     <string name="overlay_status_sound">sese göre</string>
 
-    <string name="overlay_toast_closed_a11y_off">Suflyor penceresi kapandı: erişilebilirlik hizmeti kapatıldı</string>
+    <string name="overlay_toast_closed_a11y_off">BK 提词器 penceresi kapandı: erişilebilirlik hizmeti kapatıldı</string>
 
-    <string name="tile_label">Suflyor</string>
+    <string name="tile_label">BK 提词器</string>
     <string name="tile_subtitle_listening">Dinliyor</string>
 
-    <string name="notification_channel_session">Suflyor çalışıyor</string>
-    <string name="notification_session_title">Suflyor dinliyor</string>
+    <string name="notification_channel_session">BK 提词器 çalışıyor</string>
+    <string name="notification_session_title">BK 提词器 dinliyor</string>
     <string name="notification_session_text">Kayan pencere etkin</string>
     <string name="notification_action_stop">Durdur</string>
 

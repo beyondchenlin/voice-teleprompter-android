@@ -2,6 +2,7 @@ package com.olerast.suflyor.track
 
 import com.olerast.suflyor.script.SpeechLang
 import com.olerast.suflyor.script.Token
+import com.olerast.suflyor.script.ChineseNorm
 import kotlin.math.abs
 
 /**
@@ -22,12 +23,21 @@ import kotlin.math.abs
  * [lang] must be the language the tokens were built for (ScriptModel.lang) and the hypothesis normalized with
  * (SpeechLang.words): it decides fillers, word similarity and forms, and how recognized words are prepared.
  */
-class ScriptTracker(tokens: List<Token>, private val lang: SpeechLang = SpeechLang.RU) {
+class ScriptTracker(
+    tokens: List<Token>,
+    private val lang: SpeechLang = SpeechLang.RU,
+    retakeChars: Int = ChineseRetakePolicy.DEFAULT_CHARS,
+    pronunciation: (String) -> String? = ChineseNorm::pronunciation,
+    voiceCommandsEnabled: Boolean = true,
+) {
     /** Indices (in the full token list) of words expected to be spoken. */
     private val spokenIdx: IntArray = tokens.indices.filter { tokens[it].spoken }.toIntArray()
     private val words: Array<String> = Array(spokenIdx.size) { tokens[spokenIdx[it]].norm }
     private val weights: FloatArray
     private val tokenCount = tokens.size
+    private val chineseAlignment = if (lang == SpeechLang.ZH) {
+        ChineseAlignment(spokenIdx.map { tokens[it] }, retakeChars, pronunciation, voiceCommandsEnabled)
+    } else null
 
     /** Word starts a displayed line / sentence: readers restart and jump to such places. */
     private val anchors = BooleanArray(spokenIdx.size) { tokens[spokenIdx[it]].anchor }
@@ -107,6 +117,8 @@ class ScriptTracker(tokens: List<Token>, private val lang: SpeechLang = SpeechLa
         val matches: Int,
         val score: Float,
         val reason: String,
+        val alignmentQuality: Float = if (matches > 0) 1f else 0f,
+        val provisionalPosition: Int? = null,
     )
 
     fun nextTokenIndex(): Int = tokenIndexAt(position)
@@ -116,6 +128,7 @@ class ScriptTracker(tokens: List<Token>, private val lang: SpeechLang = SpeechLa
 
     fun reset(toPosition: Int = 0) {
         position = toPosition.coerceIn(0, size)
+        chineseAlignment?.reset(position)
         pendingTarget = -1
         lastHyp = emptyList()
     }
@@ -126,6 +139,38 @@ class ScriptTracker(tokens: List<Token>, private val lang: SpeechLang = SpeechLa
         if (p < 0) p = -p - 1
         reset(p)
     }
+
+    /** Chinese partials replace the current utterance; finals commit its anchor. Never append the previous partial. */
+    fun onTranscript(
+        text: String,
+        isFinal: Boolean,
+        nowMs: Long = System.nanoTime() / 1_000_000L,
+        speechActive: Boolean = true,
+        confidence: Float? = null,
+    ): Update {
+        val alignment = chineseAlignment ?: return onHypothesis(lang.words(text))
+        return applyChinese(alignment.consume(text, isFinal, nowMs, speechActive, confidence))
+    }
+
+    private fun applyChinese(result: ChineseAlignment.Result): Update {
+        val before = position
+        position = result.position.coerceIn(0, size)
+        return Update(position != before, position, nextTokenIndex(), result.matches, result.matches.toFloat(),
+            result.reason, result.quality, result.provisionalPosition)
+    }
+
+    fun silence() { chineseAlignment?.silence() }
+
+    fun confirmFollow(nowMs: Long): Update? = chineseAlignment?.confirmFollow(nowMs)?.let(::applyChinese)
+
+    fun confirmRetake(nowMs: Long = System.nanoTime() / 1_000_000L): Update? =
+        chineseAlignment?.confirmRetake(nowMs)?.let(::applyChinese)
+
+    fun cancelRetake() { chineseAlignment?.cancelRetake() }
+
+    fun setRetakeChars(value: Int) { chineseAlignment?.setRetakeChars(value) }
+
+    fun setVoiceCommandsEnabled(enabled: Boolean) { chineseAlignment?.setVoiceCommandsEnabled(enabled) }
 
     /** @param hypothesis normalized recognized words, oldest first (finalized history + current partial). */
     fun onHypothesis(hypothesis: List<String>): Update {

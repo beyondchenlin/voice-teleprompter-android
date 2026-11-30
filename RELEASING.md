@@ -1,5 +1,15 @@
 # Releasing
 
+## 中文增强版交付
+
+中文增强版使用独立应用标识 `com.beyondchenlin.teleprompter` 和自己的发布密钥。签名材料保存在版本库外，通过 `keystore.properties`（本地签名配置）或既有签名环境变量读取，不得提交到仓库。
+
+发布前运行 `./gradlew testDebugUnitTest lintDebug assembleRelease assembleLite`（完整测试、静态检查、完整及精简安装包构建），核对安装包签名、应用标识、四种内置模型和无联网权限。实机未执行的项目必须如实记入交付记录。
+
+`main`（镜像分支）仅接收官方上游；验证后的中文增强提交先进入 `dev`（开发分支），再快进到 `release`（交付分支）。上游原自动发布任务仅限原作者仓库执行，本派生版推送版本标签不会沿用原证书发布。下文是保留的原版维护说明，原版签名和发布操作不适用于本派生版。
+
+---
+
 How the maintainer publishes Suflyor. Users don't need any of this.
 
 ## One-time setup

@@ -44,8 +44,9 @@ object SpeechPacks {
 
     fun downloadUrl(pack: SpeechPack): String = BASE_URL + pack.releaseTag + "/" + pack.fileName
 
-    /** The model is inside this APK: Russian, English and Turkish in the full build, nothing in the lite one. */
-    fun isBundled(lang: SpeechLang): Boolean = BuildConfig.BUNDLED_MODELS && lang.rules == null
+    /** Model packaging is independent of the language's text-normalization rules. */
+    fun isBundled(lang: SpeechLang): Boolean = BuildConfig.BUNDLED_MODELS &&
+        lang in setOf(SpeechLang.RU, SpeechLang.EN, SpeechLang.TR, SpeechLang.ZH)
 
     /** Voice following in [lang] needs a pack from [catalog]. */
     fun needsPack(lang: SpeechLang): Boolean = !isBundled(lang)

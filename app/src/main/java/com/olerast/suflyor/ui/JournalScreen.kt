@@ -57,7 +57,7 @@ fun JournalScreen(onBack: () -> Unit) {
     // The header is English like the journal lines under it: the text goes into bug reports.
     fun fullText(): String = buildString {
         val s = App.instance.settings
-        append("Suflyor ${BuildConfig.VERSION_NAME}, ${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})\n")
+        append("BK Teleprompter ${BuildConfig.VERSION_NAME}, ${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})\n")
         append("Source ${AudioCapture.sourceName(s.audioSource)}, ${s.sampleRate} Hz, ")
         append("accessibility ${if (PrompterAccessibilityService.instance != null) "on" else "off"}\n\n")
         append(DiagLog.text())

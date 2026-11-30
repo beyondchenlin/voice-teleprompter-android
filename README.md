@@ -1,3 +1,13 @@
+## 中文增强版
+
+本仓库的 `dev`（开发分支）和 `release`（交付分支）维护 **BK（品牌）提词器 1.0.0 中文增强版**；`main`（镜像分支）保持原上游代码。
+
+中文增强版使用独立应用标识 `com.beyondchenlin.teleprompter`，可与原版同时安装。完整包内置中文、俄语、英语和土耳其语离线识别模型，保留其余语种的语音包导入及上游全部功能。新增完整中文界面、中文数字和日期读法、中文断句、保守回读，以及可关闭的“欧了重新开始”语音口令。
+
+实施范围、来源和验收原则见 [中文实施基线](docs/BK_IMPLEMENTATION.md)。构建与实际验收结果见 [中文增强版交付记录](docs/BK_VALIDATION.md)。下文保留原上游说明，版本和证书信息仅对应原版。
+
+---
+
 <p align="center">
   <img src="docs/images/banner.png" alt="Suflyor — voice-following teleprompter app for Android" width="100%">
 </p>

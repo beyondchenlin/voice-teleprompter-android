@@ -9,8 +9,8 @@
     <string name="import_error_no_text">Dosyada metin bulunamadı</string>
     <string name="import_error_not_text">Bu bir metin dosyası değil</string>
     <string name="import_error_pasted_too_long">Metin bir senaryo için fazla uzun</string>
-    <string name="import_error_text_too_long_count">Metin çok uzun: %1$d bin karakter. Suflyor en fazla %2$d bin kabul eder.</string>
-    <string name="import_error_text_too_long_max">Metin çok uzun: Suflyor en fazla %1$d bin karakter kabul eder.</string>
+    <string name="import_error_text_too_long_count">Metin çok uzun: %1$d bin karakter. BK 提词器 en fazla %2$d bin kabul eder.</string>
+    <string name="import_error_text_too_long_max">Metin çok uzun: BK 提词器 en fazla %1$d bin karakter kabul eder.</string>
     <string name="import_error_not_rtf">Bu bir RTF dosyası değil</string>
     <string name="import_error_zip_too_many_files">Arşiv çok fazla dosya içeriyor</string>
     <string name="import_error_zip_too_large">Arşiv açıldığında çok fazla veri oluşturuyor</string>
@@ -43,8 +43,8 @@
 
     <string name="script_cd_edit">Düzenle</string>
     <string name="script_stats">≈ %1$s · %2$s · %3$s</string>
-    <string name="script_setup_mic">Suflyor\'un sizi duyabilmesi için mikrofona izin verin</string>
-    <string name="script_setup_a11y">Erişilebilirlik ayarlarında Suflyor hizmetini açın — aksi takdirde kayıt sırasında Suflyor sizi duyamaz</string>
+    <string name="script_setup_mic">BK 提词器\'un sizi duyabilmesi için mikrofona izin verin</string>
+    <string name="script_setup_a11y">Erişilebilirlik ayarlarında BK 提词器 hizmetini açın — aksi takdirde kayıt sırasında BK 提词器 sizi duyamaz</string>
     <string name="script_action_overlay">Kamera üzerinde</string>
     <string name="script_action_rehearse">Prova yap</string>
     <string name="script_delete_title">Senaryo silinsin mi?</string>

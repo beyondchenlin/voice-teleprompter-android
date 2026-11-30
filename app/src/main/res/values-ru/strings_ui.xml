@@ -12,7 +12,7 @@
     <string name="library_add_write">Написать</string>
     <string name="library_add_write_hint">Набрать или вставить текст вручную</string>
     <string name="library_setup_title">Настрой работу поверх камеры</string>
-    <string name="library_setup_progress" tools:ignore="PluralsCandidate">Готово %1$d из %2$d: нужны микрофон и служба «Суфлёр»</string>
+    <string name="library_setup_progress" tools:ignore="PluralsCandidate">Готово %1$d из %2$d: нужны микрофон и служба «BK 提词器»</string>
 
     <!-- Editor -->
     <string name="editor_title_new">Новый сценарий</string>
@@ -52,7 +52,7 @@
     <string name="settings_section_readiness">Готовность к работе поверх камеры</string>
     <string name="settings_mic_title">Микрофон</string>
     <string name="settings_mic_hint">Лучше выбрать «Только во время использования»</string>
-    <string name="settings_a11y_title">Служба «Суфлёр» в спецвозможностях</string>
+    <string name="settings_a11y_title">Служба «BK 提词器» в спецвозможностях</string>
     <string name="settings_a11y_not_running">Включена, но не запущена — выключи и включи снова</string>
     <string name="settings_a11y_hint">Без неё Android глушит микрофон, пока другое приложение снимает видео</string>
     <string name="settings_a11y_restricted">Если переключатель серый: Настройки → Приложения → %1$s → ⋮ → «Разрешить ограниченные настройки».</string>
@@ -76,7 +76,7 @@
     <string name="settings_highlight_title">Подсвечивать следующее слово</string>
     <string name="settings_highlight_hint">Иначе видна только текущая строка</string>
     <string name="settings_hotwords_title">Подсказывать слова сценария</string>
-    <string name="settings_hotwords_hint">Точнее узнаёт редкие слова. Применится со следующего запуска</string>
+    <string name="settings_hotwords_hint">Помогает распознавать редкие слова сценария. При изменении модель речи загружается заново.</string>
 
     <string name="settings_section_text">Текст</string>
     <string name="settings_phrase_title">По строке на фразу</string>
@@ -86,9 +86,9 @@
     <string name="settings_font_title">Размер текста</string>
 
     <string name="settings_section_tile">Плитка в шторке</string>
-    <string name="settings_tile_hint">Опусти шторку и нажми «Суфлёр» — окно с текущим сценарием появится поверх открытого приложения. Нажми ещё раз, чтобы остановить.</string>
+    <string name="settings_tile_hint">Опусти шторку и нажми «BK 提词器» — окно с текущим сценарием появится поверх открытого приложения. Нажми ещё раз, чтобы остановить.</string>
     <string name="settings_tile_add">Добавить плитку в шторку</string>
-    <string name="settings_tile_manual">Опусти шторку полностью → ✎ (изменить) → перетащи плитку «Суфлёр» наверх.</string>
+    <string name="settings_tile_manual">Опусти шторку полностью → ✎ (изменить) → перетащи плитку «BK 提词器» наверх.</string>
     <string name="settings_tile_added">Плитка добавлена в шторку</string>
     <string name="settings_tile_already_added">Плитка уже в шторке</string>
 
@@ -134,7 +134,7 @@
     <string name="settings_language_title">Язык приложения</string>
     <string name="settings_language_value">Русский</string>
     <string name="settings_log_hint">Что происходило с микрофоном и распознаванием</string>
-    <string name="settings_about_version">Суфлёр %1$s · распознавание sherpa-onnx; модели: alphacep (русский), icefall LibriSpeech (английский), Apache-2.0</string>
+    <string name="settings_about_version">BK 提词器 %1$s · Автономное распознавание sherpa-onnx. Источники и лицензии моделей указаны в THIRD_PARTY_NOTICES.md в исходном коде.</string>
     <string name="rehearsal_status_error">ошибка, текст ниже</string>
     <string name="rehearsal_status_sound">по звуку %1$d сл/мин</string>
     <string name="library_save_failed">Не удалось сохранить сценарий: %1$s</string>
@@ -146,18 +146,18 @@
     <string name="backup_failed">Не удалось сохранить архив: %1$s</string>
     <string name="backup_restored">Восстановлено сценариев: %1$d.</string>
     <string name="backup_skipped">Пропущено пустых или слишком длинных: %1$d.</string>
-    <string name="settings_section_fullscreen">Суфлёр на весь экран</string>
+    <string name="settings_section_fullscreen">BK 提词器 на весь экран</string>
     <string name="settings_mirror_title">Зеркальный текст</string>
     <string name="settings_section_scripts">Сценарии</string>
     <string name="settings_backup_title">Сохранить все сценарии</string>
     <string name="settings_backup_hint">Zip-архив, в нём по файлу Markdown на сценарий: для нового телефона или переустановки</string>
     <string name="settings_restore_title">Восстановить из архива</string>
     <string name="settings_restore_hint">Добавляет сценарии из такого архива, текущие остаются</string>
-    <string name="settings_link_site">Сайт</string>
+    <string name="settings_link_site">Сайт исходного проекта</string>
     <string name="settings_link_code">Исходный код</string>
     <string name="settings_link_issue">Сообщить о проблеме</string>
-    <string name="settings_link_issue_hint">На GitHub; приложи журнал: Настройки, О приложении, Журнал, Поделиться</string>
-    <string name="settings_link_donate">Поддержать проект</string>
+    <string name="settings_link_issue_hint">Открой журнал, затем скопируй его или поделись с разработчиком и опиши проблему.</string>
+    <string name="settings_link_donate">Поддержать исходный проект</string>
     <string name="settings_link_donate_hint">Boosty, криптовалюта: донаты идут на новые языки и телефоны для тестов</string>
     <string name="settings_about_license">Свободная программа под лицензией GPL-3.0, без каких-либо гарантий.</string>
     <string name="editor_stats">%1$s · ≈%2$s при %3$d сл/мин</string>
@@ -209,7 +209,7 @@
 
     <!-- Speech packs -->
     <string name="settings_packs_title">Языки речи</string>
-    <string name="settings_packs_hint">Русский, английский и турецкий встроены. Остальные языки скачиваются один раз: браузер сохранит пакет, потом нажми «Установить скачанный пакет» и выбери файл или открой его Суфлёром из загрузок. Сам Суфлёр в интернет не ходит.</string>
+    <string name="settings_packs_hint">Китайский, русский, английский и турецкий встроены. Остальные языки скачиваются один раз: браузер сохранит пакет, потом нажми «Установить скачанный пакет» и выбери файл или открой его в BK 提词器. Само приложение в интернет не ходит.</string>
     <string name="settings_pack_installed">Установлен · %1$s</string>
     <string name="settings_pack_not_installed">Не установлен · скачать %1$s</string>
     <string name="settings_pack_update">Новая версия · скачать %1$s</string>
@@ -219,11 +219,14 @@
     <string name="settings_pack_installing">Устанавливаю пакет… %1$s</string>
     <string name="script_lang_pack_missing">нужно скачать</string>
     <string name="pack_installed">%1$s: пакет установлен</string>
-    <string name="pack_unknown_file">Это не пакет речи Суфлёра, или файл скачался не до конца. Скачай его ещё раз.</string>
+    <string name="pack_unknown_file">Это не пакет речи BK 提词器, или файл скачался не до конца. Скачай его ещё раз.</string>
     <string name="pack_no_space">Не хватает места: пакету нужно %1$s</string>
     <string name="pack_failed">Не удалось установить пакет: %1$s</string>
     <string name="pack_deleted">%1$s: пакет удалён</string>
-    <string name="settings_packs_hint_lite">В лёгкой версии моделей речи внутри нет. Один раз скачай пакет языка, на котором читаешь: браузер сохранит его, потом нажми «Установить скачанный пакет» и выбери файл или открой его Суфлёром из загрузок. Сам Суфлёр в интернет не ходит.</string>
+    <string name="settings_packs_hint_lite">В лёгкой версии моделей речи внутри нет. Один раз скачай пакет языка, на котором читаешь: браузер сохранит его, потом нажми «Установить скачанный пакет» и выбери файл или открой его BK 提词器 из загрузок. Сам BK 提词器 в интернет не ходит.</string>
     <string name="settings_ready_pack_hint">Лёгкой версии нужен пакет речи твоего языка</string>
-    <string name="library_setup_progress_lite" tools:ignore="PluralsCandidate">Готово %1$d из %2$d: нужны микрофон, служба «Суфлёр» и пакет речи</string>
+    <string name="library_setup_progress_lite" tools:ignore="PluralsCandidate">Готово %1$d из %2$d: нужны микрофон, служба «BK 提词器» и пакет речи</string>
+    <string name="settings_chinese_commands_title">Китайские голосовые команды</string>
+    <string name="settings_chinese_commands_hint">В китайском голосовом режиме фраза «欧了重新开始» возвращает в начало. Если выключить, фраза читается как текст сценария.</string>
+    <string name="settings_about_upstream">На основе Suflyor, автор olerast67. Китайские улучшения используют работу MeiQianDaRen; указания авторства сохранены.</string>
 </resources>

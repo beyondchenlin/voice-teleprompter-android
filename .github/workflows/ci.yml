@@ -3,7 +3,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev, release]
     paths-ignore: ["**.md", "docs/**", "fastlane/**", "site/**", ".github/ISSUE_TEMPLATE/**", ".github/workflows/pages.yml"]
   pull_request:
     paths-ignore: ["**.md", "docs/**", "fastlane/**", "site/**", ".github/ISSUE_TEMPLATE/**", ".github/workflows/pages.yml"]
@@ -47,6 +47,10 @@ jobs:
             app/src/main/assets/asr-en/*.onnx
             app/src/main/assets/asr-en/tokens.txt
             app/src/main/assets/asr-en/bpe.vocab
+            app/src/main/assets/asr-tr/*.onnx
+            app/src/main/assets/asr-tr/tokens.txt
+            app/src/main/assets/asr-zh/*.onnx
+            app/src/main/assets/asr-zh/tokens.txt
           key: speech-assets-${{ hashFiles('app/build.gradle.kts') }}
 
       # Lint fails on new problems only; those known when it was added are listed in app/lint-baseline.xml.

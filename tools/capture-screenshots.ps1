@@ -3,12 +3,12 @@
 #   .\tools\capture-screenshots.ps1 -Locale ru      the same in Russian -> docs\images\screens\ru\
 #   .\tools\capture-screenshots.ps1 -Locale en -Manual 5-overlay
 #                                                   saves whatever is on the screen now (e.g. the prompter over the camera)
-# Uses the debug build (package com.olerast.suflyor.debug). Its scripts and settings are wiped through run-as, which
+# Uses the debug build (package com.beyondchenlin.teleprompter.debug). Its scripts and settings are wiped through run-as, which
 # keeps the permissions and the accessibility service you granted, so only the built-in sample in that language shows.
 # The app language is set per app (Android 13+). Status and navigation bars are cut off, so notifications and the clock
 # never end up in the pictures. Build first: .\build.ps1; afterwards: python docs\tools\render_screens.py <locale>
 param(
-    [ValidateSet('en', 'ru')][string]$Locale = 'en',
+    [ValidateSet('en', 'ru', 'zh')][string]$Locale = 'en',
     [string]$Manual
 )
 
@@ -17,10 +17,10 @@ $root = Split-Path $PSScriptRoot -Parent
 $props = Get-Content (Join-Path $root 'local.properties')
 $sdk = (($props | Where-Object { $_ -match '^\s*sdk\.dir\s*=' } | Select-Object -First 1) -replace '^\s*sdk\.dir\s*=\s*', '') -replace '\\(.)', '$1'
 $adb = Join-Path $sdk 'platform-tools\adb.exe'
-$package = 'com.olerast.suflyor.debug'
+$package = 'com.beyondchenlin.teleprompter.debug'
 $out = Join-Path $root "docs\images\screens\$Locale"
 New-Item -ItemType Directory -Force $out | Out-Null
-$store = Join-Path $root ("fastlane\metadata\android\{0}\images\phoneScreenshots" -f @{ en = 'en-US'; ru = 'ru-RU' }[$Locale])
+$store = Join-Path $root ("fastlane\metadata\android\{0}\images\phoneScreenshots" -f @{ en = 'en-US'; ru = 'ru-RU'; zh = 'zh-CN' }[$Locale])
 New-Item -ItemType Directory -Force $store | Out-Null
 $tmp = Join-Path ([IO.Path]::GetTempPath()) 'suflyor-shots'
 New-Item -ItemType Directory -Force $tmp | Out-Null

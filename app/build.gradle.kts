@@ -26,15 +26,15 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.olerast.suflyor"
+        applicationId = "com.beyondchenlin.teleprompter"
         minSdk = 29
         targetSdk = 36
-        versionCode = 11
-        versionName = "0.11"
+        versionCode = 10000
+        versionName = "1.0.0"
         ndk {
             abiFilters += "arm64-v8a"
         }
-        // Russian, English and Turkish models are inside the APK; the lite build leaves them out (see below).
+        // Chinese, Russian, English and Turkish are bundled; lite leaves all models out.
         buildConfigField("boolean", "BUNDLED_MODELS", "true")
     }
 
@@ -89,7 +89,7 @@ android {
         // The speech model is read straight from assets; keep it uncompressed so loading is fast.
         noCompress += listOf("onnx")
         // Only the app's own languages: library strings (Compose, Material) otherwise show up in a third language.
-        localeFilters += listOf("en", "ru", "tr", "pt-rBR")
+        localeFilters += listOf("en", "ru", "tr", "pt-rBR", "zh")
     }
 
     packaging {
@@ -148,6 +148,10 @@ private val enModelBase =
 private val trModelBase =
     "https://huggingface.co/atasoglu/seda-v0.2-tiny/resolve/7a6fd02a9134bf7c2847b03fe2de9435c3b74f67"
 
+// Same pinned Mandarin 14M model as the upstream Chinese speech pack, now also available on first launch.
+private val zhModelBase =
+    "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/resolve/204ad334e2e683fd295359930cc16fc0432a23ac"
+
 private val speechAssets = listOf(
     Triple(
         "libs/sherpa-onnx-1.13.8.aar",
@@ -181,6 +185,10 @@ private val speechAssets = listOf(
     Triple("src/main/assets/asr-tr/joiner.int8.onnx", "$trModelBase/c16/joiner.int8.onnx", "fff218a9176204908377193313caf01496dd673022cb79347deeb0a195ad8633"),
     // The chunk exports share the root's tokens (same weights, same 500 BPE units).
     Triple("src/main/assets/asr-tr/tokens.txt", "$trModelBase/tokens.txt", "f6e134fa357558d0c4ab56fbe380323c30e3d50a13fe402a68328d5a13c2236b"),
+    Triple("src/main/assets/asr-zh/encoder.int8.onnx", "$zhModelBase/encoder-epoch-99-avg-1.int8.onnx", "1c556ea57cec304e55ec4b72e52c1cc098bb01476ed7d90f3de939fe126487b1"),
+    Triple("src/main/assets/asr-zh/decoder.onnx", "$zhModelBase/decoder-epoch-99-avg-1.onnx", "5ee0f03a2768ff1d5c83ef3a493243c7935d316cd41280037b14783a3467cc78"),
+    Triple("src/main/assets/asr-zh/joiner.int8.onnx", "$zhModelBase/joiner-epoch-99-avg-1.int8.onnx", "a7cf9d82757bdcf786059454495a9ca95e4bd7347f72473fc08d794475c36169"),
+    Triple("src/main/assets/asr-zh/tokens.txt", "$zhModelBase/tokens.txt", "8b294db9045d6e5f94647f4c1eec1af4da143a75053c399611444b378ff966ac"),
 )
 
 private fun sha256(file: File): String {

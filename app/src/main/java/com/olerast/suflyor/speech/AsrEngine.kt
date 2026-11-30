@@ -12,8 +12,15 @@ interface AsrEngine {
     /** The "boost script words" setting the engine was created with; a change of the setting needs a new engine. */
     val hotwordsSetting: Boolean
 
+    /** Chinese restart commands have their own switch, independent of script-word hints. */
+    val voiceCommandsSetting: Boolean get() = false
+
     /** Called on the audio thread. Returns an update only when the recognized text changed or an utterance ended. */
     fun accept(samples: FloatArray, sampleRate: Int): AsrUpdate?
+
+    /** Recheck a captured frame's epoch while the implementation holds its stream lock, before accepting audio. */
+    fun accept(samples: FloatArray, sampleRate: Int, isCurrent: () -> Boolean): AsrUpdate? =
+        if (isCurrent()) accept(samples, sampleRate) else null
 
     /** Words of the current script to bias recognition towards (may be ignored by the engine). */
     fun setBiasWords(words: List<String>)

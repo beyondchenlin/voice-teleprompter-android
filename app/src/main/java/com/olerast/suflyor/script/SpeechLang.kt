@@ -25,9 +25,9 @@ enum class SpeechLang(val code: String, val label: String, val rules: PackRules?
     HE("he", "עברית", WordNorm.HE),
     AR("ar", "العربية (مصر)", WordNorm.AR),
     KO("ko", "한국어", CharNorm.KO),
-    ZH("zh", "中文", CharNorm.ZH);
+    ZH("zh", "中文", ChineseNorm);
 
-    /** The recognizer model comes as a speech pack the user installs (see SpeechPacks), not inside the APK. */
+    /** Uses the extensible pack rules and a locale-derived label. Model availability is decided by SpeechPacks. */
     val isPack: Boolean
         get() = rules != null
 
@@ -177,13 +177,13 @@ enum class SpeechLang(val code: String, val label: String, val rules: PackRules?
             for (p in doc.paragraphs) {
                 if (p.kind != Paragraph.Kind.BODY) continue
                 var note = false
-                for (ch in p.text) {
-                    if (!note && ch != '[') spoken.append(ch)
+                for (cp in p.text.codePoints().toArray()) {
+                    if (!note && cp != '['.code && cp != '［'.code) spoken.appendCodePoint(cp)
                     when {
-                        ch == '[' -> note = true
-                        ch == ']' -> { note = false; spoken.append(' ') }
-                        note || !ch.isLetter() -> Unit
-                        else -> when (Character.UnicodeScript.of(ch.code)) {
+                        cp == '['.code || cp == '［'.code -> note = true
+                        cp == ']'.code || cp == '］'.code -> { note = false; spoken.append(' ') }
+                        note || !Character.isLetter(cp) -> Unit
+                        else -> when (Character.UnicodeScript.of(cp)) {
                             Character.UnicodeScript.CYRILLIC -> cyrillic++
                             Character.UnicodeScript.HANGUL -> hangul++
                             Character.UnicodeScript.HEBREW -> hebrew++
@@ -191,8 +191,8 @@ enum class SpeechLang(val code: String, val label: String, val rules: PackRules?
                             Character.UnicodeScript.HAN -> han++
                             Character.UnicodeScript.LATIN -> {
                                 latin++
-                                if (TurkishNorm.isTurkishLetter(ch)) turkishAll++
-                                if (TurkishNorm.isStrongTurkishLetter(ch)) turkishStrong++
+                                if (TurkishNorm.isTurkishLetter(cp.toChar())) turkishAll++
+                                if (TurkishNorm.isStrongTurkishLetter(cp.toChar())) turkishStrong++
                             }
                             else -> Unit
                         }

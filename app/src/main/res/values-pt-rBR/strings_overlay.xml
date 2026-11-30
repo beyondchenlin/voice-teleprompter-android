@@ -12,13 +12,13 @@
     <string name="overlay_status_cant_hear">sem áudio</string>
     <string name="overlay_status_listening">ouvindo</string>
 
-    <string name="overlay_toast_closed_a11y_off">Janela do Suflyor fechada: o serviço de acessibilidade foi desativado</string>
+    <string name="overlay_toast_closed_a11y_off">Janela do BK 提词器 fechada: o serviço de acessibilidade foi desativado</string>
 
-    <string name="tile_label">Suflyor</string>
+    <string name="tile_label">BK 提词器</string>
     <string name="tile_subtitle_listening">Ouvindo</string>
 
-    <string name="notification_channel_session">Suflyor em execução</string>
-    <string name="notification_session_title">O Suflyor está ouvindo</string>
+    <string name="notification_channel_session">BK 提词器 em execução</string>
+    <string name="notification_session_title">O BK 提词器 está ouvindo</string>
     <string name="notification_session_text">A janela flutuante está ativa</string>
     <string name="notification_action_stop">Parar</string>
 

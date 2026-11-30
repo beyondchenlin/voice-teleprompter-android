@@ -170,12 +170,12 @@ class SessionEngine(private val app: App) : AudioCapture.Listener {
     fun setScript(m: ScriptModel) {
         var stale: AsrEngine? = null
         synchronized(lock) {
-            // Reset first, then bump the epoch: a result decoded before the reset carries the old epoch and is dropped.
-            asr?.reset()
+            // Invalidate first: a decoder waiting on reset must not feed an old chunk into the fresh stream.
             epoch++
+            asr?.reset()
             model = m
             lang = m.lang
-            tracker = ScriptTracker(m.tokens, m.lang)
+            tracker = ScriptTracker(m.tokens, m.lang, voiceCommandsEnabled = app.settings.chineseVoiceCommands)
             finalWords.clear()
             partialWords = emptyList()
             displayPos = 0
@@ -272,8 +272,8 @@ class SessionEngine(private val app: App) : AudioCapture.Listener {
         val pos: Int
         val next: Int
         synchronized(lock) {
-            asr?.reset()
             epoch++
+            asr?.reset()
             action(tracker)
             finalWords.clear()
             partialWords = emptyList()
@@ -308,8 +308,14 @@ class SessionEngine(private val app: App) : AudioCapture.Listener {
         while (true) {
             val want = synchronized(lock) { model.lang }
             asr?.let { current ->
-                if (current.lang == want && current.hotwordsSetting == app.settings.useHotwords) return null
-                synchronized(lock) { if (asr === current) asr = null }
+                if (current.lang == want && current.hotwordsSetting == app.settings.useHotwords &&
+                    current.voiceCommandsSetting == (want == SpeechLang.ZH && app.settings.chineseVoiceCommands)) return null
+                synchronized(lock) {
+                    if (asr === current) {
+                        epoch++
+                        asr = null
+                    }
+                }
                 current.release()
             }
             try {
@@ -373,6 +379,7 @@ class SessionEngine(private val app: App) : AudioCapture.Listener {
         main.removeCallbacks(ticker)
         capture?.stop()
         capture = null
+        resetChineseObservation()
         monitor?.stop()
         monitor = null
         if (state.mode != Mode.IDLE) DiagLog.i("Session stopped")
@@ -399,7 +406,10 @@ class SessionEngine(private val app: App) : AudioCapture.Listener {
         Thread({
             synchronized(asrLoadLock) {
                 if (state.mode != Mode.IDLE) return@Thread
-                val old = synchronized(lock) { asr.also { asr = null } } ?: return@Thread
+                val old = synchronized(lock) {
+                    epoch++
+                    asr.also { asr = null }
+                } ?: return@Thread
                 old.release()
                 DiagLog.i("Recognizer released ($why): ${old.lang.code}")
             }
@@ -408,6 +418,7 @@ class SessionEngine(private val app: App) : AudioCapture.Listener {
 
     /** The "boost script words" setting changed: the model has to be created again to apply it. */
     fun onRecognizerSettingChanged() {
+        resetChineseObservation()
         if (state.mode == Mode.IDLE) {
             releaseIdleRecognizer("setting changed")
             return
@@ -419,6 +430,7 @@ class SessionEngine(private val app: App) : AudioCapture.Listener {
     fun togglePause() {
         val paused = !state.paused
         update { copy(paused = paused) }
+        resetChineseObservation()
         DiagLog.i(if (paused) "Paused" else "Resumed")
         if (!paused && state.scroll == Scroll.AUTO) startCountdown()
     }
@@ -426,6 +438,7 @@ class SessionEngine(private val app: App) : AudioCapture.Listener {
     fun setScroll(scroll: Scroll) {
         autoCarry = 0.0
         update { copy(scroll = scroll) }
+        resetChineseObservation()
         DiagLog.i(
             when (scroll) {
                 Scroll.AUTO -> "Scroll: auto, ${app.settings.autoScrollWpm} wpm"
@@ -445,10 +458,31 @@ class SessionEngine(private val app: App) : AudioCapture.Listener {
         update { copy(foregroundApp = pkg) }
     }
 
+    /** A new microphone/interaction boundary must not confirm an old retake or complete a split voice command. */
+    private fun resetChineseObservation() {
+        val pos: Int
+        val next: Int
+        synchronized(lock) {
+            epoch++
+            if (lang != SpeechLang.ZH) return
+            asr?.reset()
+            tracker.setVoiceCommandsEnabled(app.settings.chineseVoiceCommands)
+            tracker.reset(tracker.position)
+            finalWords.clear()
+            partialWords = emptyList()
+            displayPos = tracker.position
+            lastSpeechAt = 0L
+            pos = tracker.position
+            next = tracker.nextTokenIndex()
+        }
+        update { copy(position = pos, nextToken = next, partial = "") }
+    }
+
     // ---- audio thread -------------------------------------------------------------------------------------------
 
     override fun onAudio(samples: FloatArray, sampleRate: Int, rmsDb: Float, digitalSilence: Boolean) {
         val now = SystemClock.elapsedRealtime()
+        val audioEpoch = epoch
         statFrames++
         if (digitalSilence) statZeroFrames++
         statDbSum += rmsDb
@@ -484,19 +518,30 @@ class SessionEngine(private val app: App) : AudioCapture.Listener {
         val longZero = zeroSince != 0L && now - zeroSince > ZERO_FEED_MS
         val engine = asr?.takeIf { st.scroll == Scroll.VOICE && !st.paused && !longZero }
         if (engine != null && !feeding) {
-            // Audio from before the pause must not complete a word now.
-            runCatching { engine.reset() }
+            synchronized(lock) {
+                if (audioEpoch == epoch && engine === asr) {
+                    // Audio from before the pause must not complete a word now.
+                    runCatching { engine.reset() }
+                    if (lang == SpeechLang.ZH) {
+                        tracker.reset(tracker.position)
+                        finalWords.clear()
+                        partialWords = emptyList()
+                    }
+                }
+            }
         }
+        val quiet = now - lastVoiceAt >= SOUND_HOLD_MS && now - lastSpeechAt >= SPEAKING_MS
+        if (lang == SpeechLang.ZH && (digitalSilence || silenced == true || quiet)) synchronized(lock) { tracker.silence() }
         feeding = engine != null
         if (engine != null) {
-            val e = epoch
             val upd = try {
-                engine.accept(samples, sampleRate)
+                // The engine checks while holding its decoder lock, before it mutates the stream.
+                engine.accept(samples, sampleRate) { audioEpoch == epoch && engine === asr }
             } catch (t: Throwable) {
                 DiagLog.e("Recognition error", t)
                 null
             }
-            if (upd != null) onAsr(upd, e)
+            if (upd != null && engine === asr) onAsr(upd, audioEpoch)
         }
         // Voice and sound both depend on hearing: when Android feeds silence, the timer keeps the text moving.
         val needsMic = state.scroll == Scroll.VOICE || state.scroll == Scroll.SOUND
@@ -516,25 +561,29 @@ class SessionEngine(private val app: App) : AudioCapture.Listener {
         val pos: Int
         val next: Int
         val now = SystemClock.elapsedRealtime()
-        if (!upd.isFinal) lastSpeechAt = now
         synchronized(lock) {
             // A manual move or a new script happened while this audio was being recognized: it would undo the move.
             if (fromEpoch != epoch) return
-            if (upd.isFinal) {
+            if (!upd.isFinal) lastSpeechAt = now
+            val chinese = lang == SpeechLang.ZH
+            if (chinese && (state.paused || state.scroll != Scroll.VOICE || state.mode == Mode.IDLE)) return
+            if (!chinese && upd.isFinal) {
                 words.forEach { finalWords.addLast(it) }
                 while (finalWords.size > lang.history) finalWords.removeFirst()
                 partialWords = emptyList()
-            } else {
+            } else if (!chinese) {
                 partialWords = words
             }
             val before = tracker.position
             if (!state.paused && state.scroll == Scroll.VOICE) {
-                moved = tracker.onHypothesis(finalWords.toList() + partialWords)
+                moved = if (chinese) tracker.onTranscript(upd.text, upd.isFinal, now)
+                    else tracker.onHypothesis(finalWords.toList() + partialWords)
             }
             pos = tracker.position
-            if (pos < before) displayPos = pos
+            if (pos < before || moved?.reason?.startsWith("restart") == true) displayPos = pos
             // The lead hides recognition latency while following the voice; it has no meaning when paused or timed.
-            val voice = !state.paused && state.scroll == Scroll.VOICE
+            val voice = !state.paused && state.scroll == Scroll.VOICE && (!chinese || (moved?.matches ?: 0) > 0)
+            if (chinese && !voice) displayPos = pos
             val maxLead = if (voice) app.settings.leadWords else 0
             val lead = if (voice && now - lastSpeechAt < SPEAKING_MS) maxLead else 0
             displayPos = maxOf(displayPos, minOf(pos + lead, tracker.size)).coerceAtMost(pos + maxLead)
@@ -550,7 +599,7 @@ class SessionEngine(private val app: App) : AudioCapture.Listener {
             DiagLog.i("Heard: ${upd.text}")
         }
         update {
-            copy(
+            if (fromEpoch != epoch) this else copy(
                 partial = if (upd.isFinal) "" else upd.text,
                 lastFinal = if (upd.isFinal && upd.text.isNotBlank()) upd.text else lastFinal,
                 position = pos,

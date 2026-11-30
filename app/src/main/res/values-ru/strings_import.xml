@@ -46,7 +46,7 @@
     <string name="script_cd_edit">Редактировать</string>
     <string name="script_stats">≈ %1$s · %2$s · %3$s</string>
     <string name="script_setup_mic">Разреши микрофон, чтобы суфлёр слышал голос</string>
-    <string name="script_setup_a11y">Включи службу «Суфлёр» в спецвозможностях — иначе во время записи суфлёр не услышит голос</string>
+    <string name="script_setup_a11y">Включи службу «BK 提词器» в спецвозможностях — иначе во время записи суфлёр не услышит голос</string>
     <string name="script_action_overlay">Поверх камеры</string>
     <string name="script_action_rehearse">Репетиция</string>
     <string name="script_delete_title">Удалить сценарий?</string>

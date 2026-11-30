@@ -11,7 +11,7 @@
     <string name="library_add_write">Escrever</string>
     <string name="library_add_write_hint">Digite ou cole o texto você mesmo</string>
     <string name="library_setup_title">Configure a gravação sobre a câmera</string>
-    <string name="library_setup_progress" tools:ignore="PluralsCandidate">%1$d de %2$d concluídos: precisa do microfone e do serviço do Suflyor</string>
+    <string name="library_setup_progress" tools:ignore="PluralsCandidate">%1$d de %2$d concluídos: precisa do microfone e do serviço do BK 提词器</string>
 
     <string name="editor_title_new">Novo roteiro</string>
     <string name="editor_title_edit">Editar roteiro</string>
@@ -29,7 +29,7 @@
     <string name="rehearsal_status_listening">ouvindo</string>
 
     <string name="journal_title">Registro</string>
-    <string name="journal_clip_label">Registro do Suflyor</string>
+    <string name="journal_clip_label">Registro do BK 提词器</string>
     <string name="journal_toast_copied">Registro copiado</string>
     <string name="journal_cd_copy">Copiar</string>
     <string name="journal_share_title">Enviar registro</string>
@@ -46,13 +46,13 @@
     <string name="settings_section_readiness">Pronto para gravar sobre a câmera</string>
     <string name="settings_mic_title">Microfone</string>
     <string name="settings_mic_hint">Melhor opção: “Durante o uso do app”</string>
-    <string name="settings_a11y_title">Serviço de acessibilidade do Suflyor</string>
+    <string name="settings_a11y_title">Serviço de acessibilidade do BK 提词器</string>
     <string name="settings_a11y_not_running">Ativado, mas não está em execução: desative e ative de novo</string>
     <string name="settings_a11y_hint">Sem ele, o Android silencia o microfone enquanto outro app grava vídeo</string>
     <string name="settings_a11y_restricted">Se a chave estiver desativada: Configurações → Apps → %1$s → ⋮ → “Permitir configurações restritas”.</string>
     <string name="settings_app_info">Informações do app</string>
     <string name="settings_notifications_title">Notificações</string>
-    <string name="settings_notifications_hint">Um ícone na barra de notificações enquanto o Suflyor ouve, com um botão Parar</string>
+    <string name="settings_notifications_hint">Um ícone na barra de notificações enquanto o BK 提词器 ouve, com um botão Parar</string>
 
     <string name="settings_section_voice">Seguir a voz</string>
     <string name="settings_speech_lang_auto_hint">O modo automático escolhe pelo texto do roteiro. Agora: %1$s</string>
@@ -68,7 +68,7 @@
     <string name="settings_highlight_title">Destacar a próxima palavra</string>
     <string name="settings_highlight_hint">Senão, só a linha atual é marcada</string>
     <string name="settings_hotwords_title">Reforçar palavras do roteiro</string>
-    <string name="settings_hotwords_hint">Reconhece melhor palavras raras. Vale a partir da próxima vez que o app abrir</string>
+    <string name="settings_hotwords_hint">Ajuda a reconhecer palavras raras do roteiro. Ao alterar, o modelo de fala é recarregado.</string>
 
     <string name="settings_section_text">Texto</string>
     <string name="settings_phrase_title">Uma frase por linha</string>
@@ -78,9 +78,9 @@
     <string name="settings_font_title">Tamanho do texto</string>
 
     <string name="settings_section_tile">Bloco das Configurações rápidas</string>
-    <string name="settings_tile_hint">Puxe a barra de notificações e toque em “Suflyor”: uma janela com o roteiro atual aparece sobre o app aberto. Toque de novo para parar.</string>
+    <string name="settings_tile_hint">Puxe a barra de notificações e toque em “BK 提词器”: uma janela com o roteiro atual aparece sobre o app aberto. Toque de novo para parar.</string>
     <string name="settings_tile_add">Adicionar bloco às Configurações rápidas</string>
-    <string name="settings_tile_manual">Puxe a barra até o fim → ✎ (editar) → arraste o bloco “Suflyor” para cima.</string>
+    <string name="settings_tile_manual">Puxe a barra até o fim → ✎ (editar) → arraste o bloco “BK 提词器” para cima.</string>
     <string name="settings_tile_added">Bloco adicionado às Configurações rápidas</string>
     <string name="settings_tile_already_added">O bloco já está nas Configurações rápidas</string>
 
@@ -104,7 +104,7 @@
     <string name="settings_opacity_title">Opacidade do fundo</string>
     <string name="settings_opacity_hint">Menos opacidade deixa você se ver através da janela</string>
     <string name="settings_diag_title">Diagnóstico na janela</string>
-    <string name="settings_diag_hint">O que o Suflyor ouve e quem mais está gravando áudio</string>
+    <string name="settings_diag_hint">O que o BK 提词器 ouve e quem mais está gravando áudio</string>
 
     <string name="settings_section_autoscroll">Rolagem sem voz</string>
     <string name="settings_wpm_title">Velocidade</string>
@@ -126,7 +126,7 @@
     <string name="settings_language_title">Idioma do app</string>
     <string name="settings_language_value">Português (Brasil)</string>
     <string name="settings_log_hint">O que aconteceu com o microfone e o reconhecimento</string>
-    <string name="settings_about_version">Suflyor %1$s · reconhecimento de voz: sherpa-onnx; modelos: alphacep (russo), icefall LibriSpeech (inglês), Apache-2.0</string>
+    <string name="settings_about_version">BK 提词器 %1$s · Reconhecimento de voz offline: sherpa-onnx. As fontes e licenças dos modelos estão em THIRD_PARTY_NOTICES.md no código-fonte.</string>
     <string name="rehearsal_status_error">erro, veja abaixo</string>
     <string name="rehearsal_status_sound">enquanto você fala · %1$d ppm</string>
     <string name="library_save_failed">Não foi possível salvar o roteiro: %1$s</string>
@@ -145,11 +145,11 @@
     <string name="settings_backup_hint">Um zip com um arquivo Markdown por roteiro: para um celular novo ou uma reinstalação</string>
     <string name="settings_restore_title">Restaurar de um arquivo</string>
     <string name="settings_restore_hint">Adiciona os roteiros de um zip assim; os que você já tem ficam</string>
-    <string name="settings_link_site">Site</string>
+    <string name="settings_link_site">Site do projeto original</string>
     <string name="settings_link_code">Código-fonte</string>
     <string name="settings_link_issue">Informar um problema</string>
-    <string name="settings_link_issue_hint">No GitHub; anexe o registro de Configurações, Sobre, Registro, Compartilhar</string>
-    <string name="settings_link_donate">Apoie o projeto</string>
+    <string name="settings_link_issue_hint">Abra o registro, copie ou compartilhe com o responsável e descreva o problema.</string>
+    <string name="settings_link_donate">Apoiar o projeto original</string>
     <string name="settings_link_donate_hint">Boosty, cripto: as doações pagam novos idiomas e celulares de teste</string>
     <string name="settings_about_license">Software livre sob GPL-3.0, fornecido sem garantia.</string>
     <string name="editor_stats">%1$s · ≈%2$s a %3$d ppm</string>
@@ -201,7 +201,7 @@
 
     <!-- Speech packs -->
     <string name="settings_packs_title">Idiomas de fala</string>
-    <string name="settings_packs_hint">Russo, inglês e turco já vêm no app. Os outros idiomas são baixados uma vez: o navegador salva o pacote, depois toque em “Instalar pacote baixado” e escolha o arquivo, ou abra-o com o Suflyor nos downloads. O Suflyor em si não acessa a internet.</string>
+    <string name="settings_packs_hint">Chinês, russo, inglês e turco já vêm no app. Os outros idiomas são baixados uma vez: o navegador salva o pacote, depois toque em “Instalar pacote baixado” e escolha o arquivo, ou abra-o com o BK 提词器 nos downloads. O app em si não acessa a internet.</string>
     <string name="settings_pack_installed">Instalado · %1$s</string>
     <string name="settings_pack_not_installed">Não instalado · baixar %1$s</string>
     <string name="settings_pack_update">Nova versão · baixar %1$s</string>
@@ -211,11 +211,14 @@
     <string name="settings_pack_installing">Instalando o pacote… %1$s</string>
     <string name="script_lang_pack_missing">precisa baixar</string>
     <string name="pack_installed">%1$s instalado</string>
-    <string name="pack_unknown_file">Este arquivo não é um pacote de fala do Suflyor, ou o download não terminou. Baixe de novo.</string>
+    <string name="pack_unknown_file">Este arquivo não é um pacote de fala do BK 提词器, ou o download não terminou. Baixe de novo.</string>
     <string name="pack_no_space">Sem espaço: o pacote precisa de %1$s</string>
     <string name="pack_failed">Não foi possível instalar o pacote: %1$s</string>
     <string name="pack_deleted">%1$s removido</string>
-    <string name="settings_packs_hint_lite">Esta versão leve não traz modelos de fala. Baixe uma vez o pacote do idioma em que você lê: o navegador salva o arquivo, depois toque em “Instalar pacote baixado” e escolha o arquivo, ou abra-o com o Suflyor nos downloads. O Suflyor em si não acessa a internet.</string>
+    <string name="settings_packs_hint_lite">Esta versão leve não traz modelos de fala. Baixe uma vez o pacote do idioma em que você lê: o navegador salva o arquivo, depois toque em “Instalar pacote baixado” e escolha o arquivo, ou abra-o com o BK 提词器 nos downloads. O BK 提词器 em si não acessa a internet.</string>
     <string name="settings_ready_pack_hint">A versão leve precisa do pacote de fala do seu idioma</string>
-    <string name="library_setup_progress_lite" tools:ignore="PluralsCandidate">%1$d de %2$d concluídos: precisa do microfone, do serviço do Suflyor e de um pacote de fala</string>
+    <string name="library_setup_progress_lite" tools:ignore="PluralsCandidate">%1$d de %2$d concluídos: precisa do microfone, do serviço do BK 提词器 e de um pacote de fala</string>
+    <string name="settings_chinese_commands_title">Comandos de voz em chinês</string>
+    <string name="settings_chinese_commands_hint">No modo de voz em chinês, diga “欧了重新开始” para voltar ao início. Quando desativado, a frase é tratada como texto do roteiro.</string>
+    <string name="settings_about_upstream">Baseado no Suflyor de olerast67. As melhorias em chinês usam o trabalho de MeiQianDaRen; os créditos originais e de terceiros foram mantidos.</string>
 </resources>

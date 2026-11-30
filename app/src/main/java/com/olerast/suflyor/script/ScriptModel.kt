@@ -47,7 +47,7 @@ class ScriptModel(
  * would print them. Russian takes the written word, as before English existed; English takes the normalized form, so
  * apostrophes are straight and "Mr." is "mister". The recognizer keeps only what its vocabulary can encode.
  */
-fun ScriptModel.biasWords(): List<String> = tokens.indices.asSequence()
+fun ScriptModel.biasWords(): List<String> = if (lang == SpeechLang.ZH) ChineseNorm.biasPhrases(this) else tokens.indices.asSequence()
     .mapNotNull { i ->
         val t = tokens[i]
         when {
@@ -91,25 +91,41 @@ object ScriptLayout {
             if (sb.isNotEmpty()) sb.append(PARAGRAPH_SEPARATOR)
             val offset = sb.length
             val chars = p.text.toCharArray()
-            if (phraseMode && p.kind == Paragraph.Kind.BODY) {
-                for (pos in PhraseBreaker.breakPositions(p.text, maxWords, lang)) chars[pos] = '\n'
+            val chineseBreaks = if (phraseMode && p.kind == Paragraph.Kind.BODY && lang == SpeechLang.ZH) {
+                ChineseNorm.lineBreaks(p.text, maxWords)
+            } else emptySet()
+            // Chinese text has no spaces to replace. Insert breaks and map every original UTF-16 offset.
+            val mappedOffsets = if (chineseBreaks.isNotEmpty()) IntArray(chars.size) else null
+            if (mappedOffsets != null) {
+                for (i in chars.indices) {
+                    if (i in chineseBreaks) sb.append('\n')
+                    mappedOffsets[i] = sb.length
+                    sb.append(chars[i])
+                }
+            } else {
+                if (phraseMode && p.kind == Paragraph.Kind.BODY && lang != SpeechLang.ZH) {
+                    for (pos in PhraseBreaker.breakPositions(p.text, maxWords, lang)) chars[pos] = '\n'
+                }
+                sb.append(chars)
             }
-            sb.append(chars)
-            p.emphasis.forEach { emphasis += (it.first + offset)..(it.last + offset) }
+            p.emphasis.forEach {
+                emphasis += (mappedOffsets?.get(it.first) ?: (it.first + offset))..
+                    (mappedOffsets?.get(it.last) ?: (it.last + offset))
+            }
             if (p.kind == Paragraph.Kind.HEADING) notes += offset until offset + p.text.length
         }
         val text = sb.toString()
-        notes += bracketNotes(text)
+        notes += bracketNotes(text, lang)
         val noteChars = BooleanArray(text.length)
         for (r in notes) for (k in r) if (k in noteChars.indices) noteChars[k] = true
         val tokens = lang.wordRegex.findAll(text).mapNotNull { m ->
-            val norm = lang.normalize(m.value)
+            val norm = if (lang == SpeechLang.ZH) ChineseNorm.normalizeAt(text, m.range.first, m.value) else lang.normalize(m.value)
             if (norm.isEmpty()) return@mapNotNull null
             val inNote = noteChars[m.range.first]
             Token(
                 norm, m.range.first, m.range.last + 1,
                 spoken = !inNote,
-                weight = lang.weight(norm, lang.isForeign(m.value)),
+                weight = lang.weight(norm, lang.isForeign(if (lang == SpeechLang.ZH) norm else m.value)),
                 anchor = startsLine(text, m.range.first, lang),
             )
         }.toList()
@@ -153,13 +169,14 @@ object ScriptLayout {
      */
     private fun startsLine(text: String, offset: Int, lang: SpeechLang): Boolean {
         val curly = lang != SpeechLang.RU
+        val chinese = lang == SpeechLang.ZH
         var i = offset - 1
         while (i >= 0 && (text[i] == ' ' || text[i] == '"' || text[i] == '«' || text[i] == '(' || text[i] == '—' || text[i] == '–' ||
-                (curly && text[i] in "“”‘’「」『』"))
+                (curly && text[i] in "“”‘’「」『』") || (chinese && text[i] in "（）"))
         ) i--
         if (i < 0) return true
         // Chinese and Japanese full-width punctuation ends sentences and clauses too.
-        if (text[i] !in "\n.!?…:;]。！？；：") return false
+        if (text[i] !in (if (chinese) "\n.!?…:;]。！？；：，、］" else "\n.!?…:;]。！？；：")) return false
         return !(text[i] == '.' && isAbbreviation(wordEndingAt(text, i), lang))
     }
 
@@ -179,21 +196,22 @@ object ScriptLayout {
     }
 
     /** [Stage directions in square brackets] are displayed but skipped by the voice tracker. */
-    private fun bracketNotes(text: String): List<IntRange> {
+    private fun bracketNotes(text: String, lang: SpeechLang): List<IntRange> {
         val out = mutableListOf<IntRange>()
-        var i = text.indexOf('[')
+        val scan = if (lang == SpeechLang.ZH) text.replace('［', '[').replace('］', ']') else text
+        var i = scan.indexOf('[')
         while (i >= 0) {
-            val close = text.indexOf(']', i + 1)
+            val close = scan.indexOf(']', i + 1)
             if (close < 0) break
             val paraEnd = text.indexOf(PARAGRAPH_SEPARATOR, i).let { if (it < 0) text.length else it }
-            val reopen = text.indexOf('[', i + 1)
+            val reopen = scan.indexOf('[', i + 1)
             // An unmatched "[" (closed only in a later paragraph, or reopened first) is plain text: skip just it.
             if (close > paraEnd || (reopen in 0 until close)) {
                 i = reopen
                 continue
             }
             out += i..close
-            i = text.indexOf('[', close + 1)
+            i = scan.indexOf('[', close + 1)
         }
         return out
     }

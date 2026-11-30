@@ -14,7 +14,7 @@
     <string name="library_add_write">Write</string>
     <string name="library_add_write_hint">Type or paste the text yourself</string>
     <string name="library_setup_title">Set up recording over the camera</string>
-    <string name="library_setup_progress" tools:ignore="PluralsCandidate">%1$d of %2$d done: needs the microphone and the Suflyor service</string>
+    <string name="library_setup_progress" tools:ignore="PluralsCandidate">%1$d of %2$d done: needs the microphone and the BK 提词器 service</string>
 
     <!-- Editor -->
     <string name="editor_title_new">New script</string>
@@ -35,7 +35,7 @@
 
     <!-- Log (the log lines themselves are English in every language: they go into bug reports) -->
     <string name="journal_title">Log</string>
-    <string name="journal_clip_label">Suflyor log</string>
+    <string name="journal_clip_label">BK 提词器 log</string>
     <string name="journal_toast_copied">Log copied</string>
     <string name="journal_cd_copy">Copy</string>
     <string name="journal_share_title">Send log</string>
@@ -55,14 +55,14 @@
     <string name="settings_mic_title">Microphone</string>
     <!-- Quotes the choice in Android's own permission dialog. -->
     <string name="settings_mic_hint">Best choice: “While using the app”</string>
-    <string name="settings_a11y_title">Suflyor accessibility service</string>
+    <string name="settings_a11y_title">BK 提词器 accessibility service</string>
     <string name="settings_a11y_not_running">On but not running — turn it off and on again</string>
     <string name="settings_a11y_hint">Without it, Android mutes the mic while another app records video</string>
     <!-- %1$s is the app name as Android lists it. -->
     <string name="settings_a11y_restricted">If the switch is greyed out: Settings → Apps → %1$s → ⋮ → “Allow restricted settings”.</string>
     <string name="settings_app_info">App info</string>
     <string name="settings_notifications_title">Notifications</string>
-    <string name="settings_notifications_hint">An icon in the notification shade while Suflyor listens, with a Stop button</string>
+    <string name="settings_notifications_hint">An icon in the notification shade while BK 提词器 listens, with a Stop button</string>
 
     <string name="settings_section_voice">Voice following</string>
     <!-- %1$s is settings_speech_lang_name_ru, _en or _tr. -->
@@ -79,7 +79,7 @@
     <string name="settings_highlight_title">Highlight the next word</string>
     <string name="settings_highlight_hint">Otherwise only the current line is marked</string>
     <string name="settings_hotwords_title">Boost script words</string>
-    <string name="settings_hotwords_hint">Better at rare words. Takes effect the next time the app starts</string>
+    <string name="settings_hotwords_hint">Helps recognize rare words from the script. Reloads the speech model when changed.</string>
 
     <string name="settings_section_text">Text</string>
     <string name="settings_phrase_title">One phrase per line</string>
@@ -89,9 +89,9 @@
     <string name="settings_font_title">Text size</string>
 
     <string name="settings_section_tile">Quick Settings tile</string>
-    <string name="settings_tile_hint">Pull down the shade and tap “Suflyor” — a window with the current script appears over the open app. Tap again to stop.</string>
+    <string name="settings_tile_hint">Pull down the shade and tap “BK 提词器” — a window with the current script appears over the open app. Tap again to stop.</string>
     <string name="settings_tile_add">Add tile to Quick Settings</string>
-    <string name="settings_tile_manual">Pull the shade all the way down → ✎ (edit) → drag the “Suflyor” tile up.</string>
+    <string name="settings_tile_manual">Pull the shade all the way down → ✎ (edit) → drag the “BK 提词器” tile up.</string>
     <!-- Name of the tile in Android's "add tile" dialog. -->
     <string name="settings_tile_added">Tile added to Quick Settings</string>
     <string name="settings_tile_already_added">The tile is already in Quick Settings</string>
@@ -118,7 +118,7 @@
     <string name="settings_percent_value" translatable="false">%1$d%%</string>
     <string name="settings_opacity_hint">Lower lets you see yourself through the window</string>
     <string name="settings_diag_title">Diagnostics in the window</string>
-    <string name="settings_diag_hint">What Suflyor hears and who else is recording audio</string>
+    <string name="settings_diag_hint">What BK 提词器 hears and who else is recording audio</string>
 
     <string name="settings_section_autoscroll">Scrolling without voice</string>
     <string name="settings_wpm_title">Speed</string>
@@ -142,7 +142,7 @@
     <!-- The language this file is in: shows which translation the app uses now. -->
     <string name="settings_language_value">English</string>
     <string name="settings_log_hint">What happened with the microphone and recognition</string>
-    <string name="settings_about_version">Suflyor %1$s · speech recognition: sherpa-onnx; models: alphacep (Russian), icefall LibriSpeech (English), Apache-2.0</string>
+    <string name="settings_about_version">BK 提词器 %1$s · Offline speech recognition: sherpa-onnx. Model sources and licenses are listed in THIRD_PARTY_NOTICES.md in the source.</string>
     <string name="rehearsal_status_error">error, see below</string>
     <string name="rehearsal_status_sound">while you talk · %1$d wpm</string>
     <string name="library_save_failed">Couldn\'t save the script: %1$s</string>
@@ -161,11 +161,11 @@
     <string name="settings_backup_hint">A zip with a Markdown file per script: for a new phone or a reinstall</string>
     <string name="settings_restore_title">Restore from archive</string>
     <string name="settings_restore_hint">Adds the scripts from such a zip; the ones you have stay</string>
-    <string name="settings_link_site">Website</string>
+    <string name="settings_link_site">Upstream project website</string>
     <string name="settings_link_code">Source code</string>
     <string name="settings_link_issue">Report a problem</string>
-    <string name="settings_link_issue_hint">On GitHub; attach the log from Settings, About, Log, Share</string>
-    <string name="settings_link_donate">Support the project</string>
+    <string name="settings_link_issue_hint">Open the log, then copy or share it with the maintainer to describe a problem.</string>
+    <string name="settings_link_donate">Support the upstream project</string>
     <string name="settings_link_donate_hint">Boosty, crypto: donations pay for new languages and test phones</string>
     <string name="settings_about_license">Free software under GPL-3.0, provided without warranty.</string>
     <string name="editor_stats">%1$s · ≈%2$s at %3$d wpm</string>
@@ -217,7 +217,7 @@
 
     <!-- Speech packs -->
     <string name="settings_packs_title">Speech languages</string>
-    <string name="settings_packs_hint">Russian, English and Turkish are built in. Other languages are a one-time download: the browser saves the pack, then tap “Install downloaded pack” and pick the file, or open it with Suflyor from the downloads. Suflyor itself has no internet access.</string>
+    <string name="settings_packs_hint">Chinese, Russian, English and Turkish are built in. Other languages are a one-time download: the browser saves the pack, then tap “Install downloaded pack” and pick the file, or open it with BK 提词器 from the downloads. The app itself has no internet access.</string>
     <string name="settings_pack_installed">Installed · %1$s</string>
     <string name="settings_pack_not_installed">Not installed · %1$s download</string>
     <string name="settings_pack_update">New version · %1$s download</string>
@@ -227,11 +227,14 @@
     <string name="settings_pack_installing">Installing the pack… %1$s</string>
     <string name="script_lang_pack_missing">needs a download</string>
     <string name="pack_installed">%1$s installed</string>
-    <string name="pack_unknown_file">This file is not a Suflyor speech pack, or the download is incomplete. Download it again.</string>
+    <string name="pack_unknown_file">This file is not a BK 提词器 speech pack, or the download is incomplete. Download it again.</string>
     <string name="pack_no_space">Not enough space: the pack needs %1$s</string>
     <string name="pack_failed">Couldn\'t install the pack: %1$s</string>
     <string name="pack_deleted">%1$s removed</string>
-    <string name="settings_packs_hint_lite">This lite version has no speech models inside. Download the pack of the language you read in, once: the browser saves it, then tap “Install downloaded pack” and pick the file, or open it with Suflyor from the downloads. Suflyor itself has no internet access.</string>
+    <string name="settings_packs_hint_lite">This lite version has no speech models inside. Download the pack of the language you read in, once: the browser saves it, then tap “Install downloaded pack” and pick the file, or open it with BK 提词器 from the downloads. BK 提词器 itself has no internet access.</string>
     <string name="settings_ready_pack_hint">The lite version needs the speech pack of your language</string>
-    <string name="library_setup_progress_lite" tools:ignore="PluralsCandidate">%1$d of %2$d done: needs the microphone, the Suflyor service and a speech pack</string>
+    <string name="library_setup_progress_lite" tools:ignore="PluralsCandidate">%1$d of %2$d done: needs the microphone, the BK 提词器 service and a speech pack</string>
+    <string name="settings_chinese_commands_title">Chinese voice commands</string>
+    <string name="settings_chinese_commands_hint">In Chinese voice mode, say “欧了重新开始” to return to the beginning. When off, the phrase is treated as script text.</string>
+    <string name="settings_about_upstream">Based on Suflyor by olerast67. Chinese enhancements draw on MeiQianDaRen; original and third-party attributions are retained.</string>
 </resources>

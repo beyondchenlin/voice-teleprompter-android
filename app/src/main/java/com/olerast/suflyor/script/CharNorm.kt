@@ -104,7 +104,7 @@ class CharNorm private constructor(
         /** Mandarin readings without tones, loaded once from the table in the app's Java resources. */
         private val pinyin: Map<Char, String> by lazy {
             val map = HashMap<Char, String>(24000)
-            CharNorm::class.java.getResourceAsStream("zh_pinyin.txt")?.bufferedReader(Charsets.UTF_8)?.useLines { lines ->
+            CharNorm::class.java.getResourceAsStream("/com/olerast/suflyor/script/zh_pinyin.txt")?.bufferedReader(Charsets.UTF_8)?.useLines { lines ->
                 for (line in lines) {
                     if (line.startsWith("#")) continue
                     val tab = line.indexOf('\t')

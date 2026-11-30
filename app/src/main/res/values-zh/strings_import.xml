@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="import_error_empty_file">文件为空</string>
+    <string name="import_error_file_too_big">文件超过 %1$d 兆字节，请确认是否为稿件。</string>
+    <string name="import_error_text_file_too_big">文本文件过大，无法作为稿件导入</string>
+    <string name="import_error_legacy_doc">不支持旧版 .doc 格式（Word 97–2003），请另存为 .docx 或 .pdf。</string>
+    <string name="import_error_encrypted">文档受密码保护，请移除密码后重新打开。</string>
+    <string name="import_error_unknown_zip">这是一个压缩包，但不是 DOCX 或 ODT 文件</string>
+    <string name="import_error_no_text">文件中未找到文本</string>
+    <string name="import_error_not_text">这不是文本文件</string>
+    <string name="import_error_pasted_too_long">文本过长，无法作为稿件导入</string>
+    <string name="import_error_text_too_long_count">文本过长：共 %1$d 千个字符，最多支持 %2$d 千个字符。</string>
+    <string name="import_error_text_too_long_max">文本过长：最多支持 %1$d 千个字符。</string>
+    <string name="import_error_not_rtf">这不是 RTF 文件</string>
+    <string name="import_error_zip_too_many_files">压缩包中的文件过多</string>
+    <string name="import_error_zip_too_large">压缩包解压后的数据过大</string>
+    <string name="import_error_unsafe">文档已损坏或存在安全风险</string>
+    <string name="import_error_not_docx">文档缺少正文内容，请确认是有效的文档文件</string>
+    <string name="import_error_not_odt">文档缺少正文内容，请确认是有效的开放文档文件</string>
+    <string name="import_error_pdf_unsupported">此 Android 版本暂不支持读取 PDF 文本，请改用 DOCX 或 TXT 文件。</string>
+    <string name="import_error_pdf_password">PDF 受密码保护</string>
+    <string name="import_error_pdf_scan">此文件没有可提取的文本层，请先将内容转为文字后导入。</string>
+    <string name="import_error_open_failed">无法打开文件</string>
+    <string name="import_error_read_failed">无法读取文件：%1$s</string>
+    <string name="import_error_generic">导入失败</string>
+    <string name="import_warning_pdf_paragraphs">已根据 PDF 中的文本行重新划分段落，请检查分段是否正确。</string>
+    <plurals name="import_warning_docx_tables">
+        <item quantity="other">文档中有 %1$d 个表格，单元格内容将按顺序显示为纯文本。</item>
+    </plurals>
+    <string name="import_title_shared">分享的文本</string>
+    <string name="import_title_clipboard">来自剪贴板</string>
+    <string name="import_opening">正在打开…</string>
+    <string name="import_nothing">没有可导入的内容</string>
+    <string name="import_clipboard_empty">剪贴板中没有文本</string>
+    <string name="main_mic_blocked">麦克风被禁用，请在应用权限中开启</string>
+    <string name="main_open_app_failed">无法打开 %1$s</string>
+    <string name="main_no_words">文本中没有可用于提词的内容</string>
+    <string name="script_cd_edit">编辑</string>
+    <string name="script_stats">≈ %1$s · %2$s · %3$s</string>
+    <string name="script_setup_mic">请允许使用麦克风，让提词器听到你的声音</string>
+    <string name="script_setup_a11y">请在无障碍设置中开启提词器服务，以使用录制期间的悬浮提词和语音跟随</string>
+    <string name="script_action_overlay">开始悬浮提词</string>
+    <string name="script_action_rehearse">排练</string>
+    <string name="script_delete_title">删除稿件？</string>
+    <string name="script_delete_message">将从稿件库中删除“%1$s”，手机上的原始文件会保留。</string>
+    <string name="sample_title">中文提词练习</string>
+    <string name="sample_script"># 中文提词练习\n\n你好，欢迎使用提词器。**先按照自己的节奏朗读**，文字会跟着声音前进。看一眼镜头，再把视线移回当前这行。\n\n[停顿，微笑] 现在停下来，等一会儿，再接着往下读。读错时，可以重读刚才的一小句，也可以点击上一行回到需要的位置。\n\n接下来练习数字：今天的目标是完成 3 次练习，每次 2 分钟。准备好了，就自然地说下去。\n\n[开启中文语音口令后，说“欧了重新开始”，可回到稿件开头。]\n\n先在全屏排练中熟悉操作，再打开悬浮提词，用相机录制自己的表达。</string>
+</resources>

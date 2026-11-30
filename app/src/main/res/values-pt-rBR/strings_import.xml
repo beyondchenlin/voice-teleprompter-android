@@ -9,8 +9,8 @@
     <string name="import_error_no_text">Nenhum texto encontrado no arquivo</string>
     <string name="import_error_not_text">Este não é um arquivo de texto</string>
     <string name="import_error_pasted_too_long">O texto é longo demais para um roteiro</string>
-    <string name="import_error_text_too_long_count">O texto é longo demais: %1$dK caracteres. O Suflyor aceita até %2$dK.</string>
-    <string name="import_error_text_too_long_max">O texto é longo demais: o Suflyor aceita até %1$dK caracteres.</string>
+    <string name="import_error_text_too_long_count">O texto é longo demais: %1$dK caracteres. O BK 提词器 aceita até %2$dK.</string>
+    <string name="import_error_text_too_long_max">O texto é longo demais: o BK 提词器 aceita até %1$dK caracteres.</string>
     <string name="import_error_not_rtf">Este não é um arquivo RTF</string>
     <string name="import_error_zip_too_many_files">O arquivo compactado contém arquivos demais</string>
     <string name="import_error_zip_too_large">O arquivo compactado ocupa dados demais ao ser extraído</string>
@@ -43,8 +43,8 @@
 
     <string name="script_cd_edit">Editar</string>
     <string name="script_stats">≈ %1$s · %2$s · %3$s</string>
-    <string name="script_setup_mic">Permita o microfone para o Suflyor ouvir você</string>
-    <string name="script_setup_a11y">Ative o serviço do Suflyor em Acessibilidade, senão o Suflyor não ouve você durante a gravação</string>
+    <string name="script_setup_mic">Permita o microfone para o BK 提词器 ouvir você</string>
+    <string name="script_setup_a11y">Ative o serviço do BK 提词器 em Acessibilidade, senão o BK 提词器 não ouve você durante a gravação</string>
     <string name="script_action_overlay">Sobre a câmera</string>
     <string name="script_action_rehearse">Ensaiar</string>
     <string name="script_delete_title">Excluir roteiro?</string>

@@ -13,7 +13,7 @@
     <string name="library_add_write">Yaz</string>
     <string name="library_add_write_hint">Metni kendiniz yazın veya yapıştırın</string>
     <string name="library_setup_title">Kamera üzerinde kaydı ayarlayın</string>
-    <string name="library_setup_progress" tools:ignore="PluralsCandidate">%2$d adımdan %1$d tanesi tamamlandı: mikrofon ve Suflyor hizmeti gerekiyor</string>
+    <string name="library_setup_progress" tools:ignore="PluralsCandidate">%2$d adımdan %1$d tanesi tamamlandı: mikrofon ve BK 提词器 hizmeti gerekiyor</string>
 
     <!-- Editor -->
     <string name="editor_title_new">Yeni senaryo</string>
@@ -34,7 +34,7 @@
 
     <!-- Log (the log lines themselves are English in every language: they go into bug reports) -->
     <string name="journal_title">Günlük</string>
-    <string name="journal_clip_label">Suflyor günlüğü</string>
+    <string name="journal_clip_label">BK 提词器 günlüğü</string>
     <string name="journal_toast_copied">Günlük kopyalandı</string>
     <string name="journal_cd_copy">Kopyala</string>
     <string name="journal_share_title">Günlüğü gönder</string>
@@ -53,13 +53,13 @@
     <string name="settings_section_readiness">Kamera üzerinde kayda hazırlık</string>
     <string name="settings_mic_title">Mikrofon</string>
     <string name="settings_mic_hint">En iyi seçenek: “Uygulamayı kullanırken”</string>
-    <string name="settings_a11y_title">Suflyor erişilebilirlik hizmeti</string>
+    <string name="settings_a11y_title">BK 提词器 erişilebilirlik hizmeti</string>
     <string name="settings_a11y_not_running">Açık ancak çalışmıyor — kapatıp tekrar açın</string>
     <string name="settings_a11y_hint">Bu olmadan, başka bir uygulama video kaydederken Android mikrofonun sesini keser</string>
     <string name="settings_a11y_restricted">Anahtar gri renkteyse: Ayarlar → Uygulamalar → %1$s → ⋮ → “Kısıtlanmış ayarlara izin ver”.</string>
     <string name="settings_app_info">Uygulama bilgisi</string>
     <string name="settings_notifications_title">Bildirimler</string>
-    <string name="settings_notifications_hint">Suflyor dinlerken bildirim panelinde Durdur düğmeli bir simge görünür</string>
+    <string name="settings_notifications_hint">BK 提词器 dinlerken bildirim panelinde Durdur düğmeli bir simge görünür</string>
 
     <string name="settings_section_voice">Ses takibi</string>
     <string name="settings_speech_lang_auto_hint">Senaryonun metnine göre otomatik seçer — şu an: %1$s</string>
@@ -75,7 +75,7 @@
     <string name="settings_highlight_title">Sıradaki kelimeyi vurgula</string>
     <string name="settings_highlight_hint">Kapalıyken yalnızca geçerli satır işaretlenir</string>
     <string name="settings_hotwords_title">Senaryo kelimelerini güçlendir</string>
-    <string name="settings_hotwords_hint">Nadir kelimeleri daha iyi tanır. Uygulamanın bir sonraki başlatılışında etkili olur</string>
+    <string name="settings_hotwords_hint">Metindeki nadir sözcükleri tanımaya yardımcı olur. Değişiklikte konuşma modeli yeniden yüklenir.</string>
 
     <string name="settings_section_text">Metin</string>
     <string name="settings_phrase_title">Satır başına bir ifade</string>
@@ -85,9 +85,9 @@
     <string name="settings_font_title">Metin boyutu</string>
 
     <string name="settings_section_tile">Hızlı Ayarlar kutucuğu</string>
-    <string name="settings_tile_hint">Bildirim panelini indirin ve “Suflyor”a dokunun — açık uygulamanın üzerinde geçerli senaryoyu içeren bir pencere açılır. Durdurmak için tekrar dokunun.</string>
+    <string name="settings_tile_hint">Bildirim panelini indirin ve “BK 提词器”a dokunun — açık uygulamanın üzerinde geçerli senaryoyu içeren bir pencere açılır. Durdurmak için tekrar dokunun.</string>
     <string name="settings_tile_add">Hızlı Ayarlara kutucuk ekle</string>
-    <string name="settings_tile_manual">Bildirim panelini tamamen aşağı çekin → ✎ (düzenle) → “Suflyor” kutucuğunu yukarı sürükleyin.</string>
+    <string name="settings_tile_manual">Bildirim panelini tamamen aşağı çekin → ✎ (düzenle) → “BK 提词器” kutucuğunu yukarı sürükleyin.</string>
     <string name="settings_tile_added">Kutucuk Hızlı Ayarlara eklendi</string>
     <string name="settings_tile_already_added">Kutucuk zaten Hızlı Ayarlarda mevcut</string>
 
@@ -111,7 +111,7 @@
     <string name="settings_opacity_title">Arka plan opaklığı</string>
     <string name="settings_opacity_hint">Düşük değerler pencerenin arkasından kendinizi görmenizi sağlar</string>
     <string name="settings_diag_title">Pencerede tanılama bilgisi</string>
-    <string name="settings_diag_hint">Suflyor\'un ne duyduğunu ve başka kimin ses kaydettiğini gösterir</string>
+    <string name="settings_diag_hint">BK 提词器\'un ne duyduğunu ve başka kimin ses kaydettiğini gösterir</string>
 
     <string name="settings_section_autoscroll">Sessiz kaydırma</string>
     <string name="settings_wpm_title">Hız</string>
@@ -133,7 +133,7 @@
     <string name="settings_language_title">Uygulama dili</string>
     <string name="settings_language_value">Türkçe</string>
     <string name="settings_log_hint">Mikrofon ve konuşma tanımada ne olduğu</string>
-    <string name="settings_about_version">Suflyor %1$s · konuşma tanıma: sherpa-onnx; modeller: alphacep (Rusça), icefall LibriSpeech (İngilizce), seda-v0.2-tiny (Türkçe)</string>
+    <string name="settings_about_version">BK 提词器 %1$s · Çevrimdışı konuşma tanıma: sherpa-onnx. Model kaynakları ve lisansları kaynak koddaki THIRD_PARTY_NOTICES.md dosyasındadır.</string>
     <string name="rehearsal_status_error">hata, aşağıya bakın</string>
     <string name="rehearsal_status_sound">siz konuşurken · %1$d kelime/dk</string>
     <string name="library_save_failed">Senaryo kaydedilemedi: %1$s</string>
@@ -152,11 +152,11 @@
     <string name="settings_backup_hint">Her senaryo için bir Markdown dosyası içeren zip arşivi: yeni bir telefon veya yeniden yükleme için</string>
     <string name="settings_restore_title">Arşivden geri yükle</string>
     <string name="settings_restore_hint">Böyle bir zip arşivindeki senaryoları ekler; mevcut olanlar korunur</string>
-    <string name="settings_link_site">Web sitesi</string>
+    <string name="settings_link_site">Özgün projenin sitesi</string>
     <string name="settings_link_code">Kaynak kodu</string>
     <string name="settings_link_issue">Sorun bildir</string>
-    <string name="settings_link_issue_hint">GitHub üzerinde; Ayarlar, Hakkında, Günlük, Paylaş bölümünden günlüğü ekleyin</string>
-    <string name="settings_link_donate">Projeyi destekle</string>
+    <string name="settings_link_issue_hint">Günlüğü açın, ardından kopyalayın veya geliştiriciyle paylaşın ve sorunu açıklayın.</string>
+    <string name="settings_link_donate">Özgün projeyi destekle</string>
     <string name="settings_link_donate_hint">Bağışlar yeni diller ve test telefonları için kullanılır</string>
     <string name="settings_about_license">GPL-3.0 lisansı altında özgür yazılımdır, herhangi bir garanti verilmeksizin sunulur.</string>
     <string name="editor_stats">%1$s · %3$d kelime/dk ile ≈%2$s</string>
@@ -208,7 +208,7 @@
 
     <!-- Speech packs -->
     <string name="settings_packs_title">Konuşma dilleri</string>
-    <string name="settings_packs_hint">Rusça, İngilizce ve Türkçe yerleşiktir. Diğer diller bir kez indirilir: tarayıcı paketi kaydeder, sonra “İndirilen paketi yükle”ye dokunup dosyayı seçin veya indirilenlerden Suflyor ile açın. Suflyor\'un kendisi internete bağlanmaz.</string>
+    <string name="settings_packs_hint">Çince, Rusça, İngilizce ve Türkçe yerleşiktir. Diğer diller bir kez indirilir: tarayıcı paketi kaydeder, sonra “İndirilen paketi yükle”ye dokunup dosyayı seçin veya indirilenlerden BK 提词器 ile açın. Uygulama internete bağlanmaz.</string>
     <string name="settings_pack_installed">Yüklü · %1$s</string>
     <string name="settings_pack_not_installed">Yüklü değil · %1$s indirme</string>
     <string name="settings_pack_update">Yeni sürüm · %1$s indirme</string>
@@ -218,11 +218,14 @@
     <string name="settings_pack_installing">Paket yükleniyor… %1$s</string>
     <string name="script_lang_pack_missing">indirilmesi gerekiyor</string>
     <string name="pack_installed">%1$s yüklendi</string>
-    <string name="pack_unknown_file">Bu dosya bir Suflyor konuşma paketi değil veya indirme tamamlanmamış. Yeniden indirin.</string>
+    <string name="pack_unknown_file">Bu dosya bir BK 提词器 konuşma paketi değil veya indirme tamamlanmamış. Yeniden indirin.</string>
     <string name="pack_no_space">Yer yetersiz: paketin %1$s alana ihtiyacı var</string>
     <string name="pack_failed">Paket yüklenemedi: %1$s</string>
     <string name="pack_deleted">%1$s kaldırıldı</string>
-    <string name="settings_packs_hint_lite">Bu hafif sürümde konuşma modeli yoktur. Okuduğunuz dilin paketini bir kez indirin: tarayıcı kaydeder, sonra “İndirilen paketi yükle” düğmesine dokunup dosyayı seçin veya indirilenlerden Suflyor ile açın. Suflyor\'un kendisi internete bağlanmaz.</string>
+    <string name="settings_packs_hint_lite">Bu hafif sürümde konuşma modeli yoktur. Okuduğunuz dilin paketini bir kez indirin: tarayıcı kaydeder, sonra “İndirilen paketi yükle” düğmesine dokunup dosyayı seçin veya indirilenlerden BK 提词器 ile açın. BK 提词器\'un kendisi internete bağlanmaz.</string>
     <string name="settings_ready_pack_hint">Hafif sürüm, dilinizin konuşma paketine ihtiyaç duyar</string>
-    <string name="library_setup_progress_lite" tools:ignore="PluralsCandidate">%2$d adımdan %1$d tanesi tamamlandı: mikrofon, Suflyor hizmeti ve bir konuşma paketi gerekiyor</string>
+    <string name="library_setup_progress_lite" tools:ignore="PluralsCandidate">%2$d adımdan %1$d tanesi tamamlandı: mikrofon, BK 提词器 hizmeti ve bir konuşma paketi gerekiyor</string>
+    <string name="settings_chinese_commands_title">Çince sesli komutlar</string>
+    <string name="settings_chinese_commands_hint">Çince ses modunda başa dönmek için “欧了重新开始” deyin. Kapalıyken bu ifade metin olarak işlenir.</string>
+    <string name="settings_about_upstream">olerast67 tarafından geliştirilen Suflyor temel alınmıştır. Çince geliştirmeler MeiQianDaRen çalışmasından yararlanır; özgün ve üçüncü taraf atıfları korunmuştur.</string>
 </resources>

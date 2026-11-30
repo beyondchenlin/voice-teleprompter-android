@@ -11,8 +11,8 @@
     <string name="import_error_no_text">No text found in the file</string>
     <string name="import_error_not_text">This isn\'t a text file</string>
     <string name="import_error_pasted_too_long">The text is too long for a script</string>
-    <string name="import_error_text_too_long_count">The text is too long: %1$dK characters. Suflyor takes up to %2$dK.</string>
-    <string name="import_error_text_too_long_max">The text is too long: Suflyor takes up to %1$dK characters.</string>
+    <string name="import_error_text_too_long_count">The text is too long: %1$dK characters. BK 提词器 takes up to %2$dK.</string>
+    <string name="import_error_text_too_long_max">The text is too long: BK 提词器 takes up to %1$dK characters.</string>
     <string name="import_error_not_rtf">This isn\'t an RTF file</string>
     <string name="import_error_zip_too_many_files">The archive contains too many files</string>
     <string name="import_error_zip_too_large">The archive unpacks to too much data</string>
@@ -51,8 +51,8 @@
     <string name="script_cd_edit">Edit</string>
     <!-- %1$s duration, %2$s word count (words_count), %3$s format (DOCX, PDF, text…). The speed is on its own button. -->
     <string name="script_stats">≈ %1$s · %2$s · %3$s</string>
-    <string name="script_setup_mic">Allow the microphone so Suflyor can hear you</string>
-    <string name="script_setup_a11y">Turn on the Suflyor service in Accessibility — otherwise Suflyor can\'t hear you while recording</string>
+    <string name="script_setup_mic">Allow the microphone so BK 提词器 can hear you</string>
+    <string name="script_setup_a11y">Turn on the BK 提词器 service in Accessibility — otherwise BK 提词器 can\'t hear you while recording</string>
     <string name="script_action_overlay">Over the camera</string>
     <string name="script_action_rehearse">Rehearse</string>
     <string name="script_delete_title">Delete script?</string>

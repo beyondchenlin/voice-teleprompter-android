@@ -15,15 +15,15 @@
     <string name="overlay_status_cant_hear">can\'t hear</string>
     <string name="overlay_status_listening">listening</string>
 
-    <string name="overlay_toast_closed_a11y_off">Suflyor window closed: the accessibility service was turned off</string>
+    <string name="overlay_toast_closed_a11y_off">BK 提词器 window closed: the accessibility service was turned off</string>
 
     <!-- Quick Settings tile. The subtitle shows the script title when not running. -->
-    <string name="tile_label">Suflyor</string>
+    <string name="tile_label">BK 提词器</string>
     <string name="tile_subtitle_listening">Listening</string>
 
     <!-- Notification while the window is over other apps -->
-    <string name="notification_channel_session">Suflyor running</string>
-    <string name="notification_session_title">Suflyor is listening</string>
+    <string name="notification_channel_session">BK 提词器 running</string>
+    <string name="notification_session_title">BK 提词器 is listening</string>
     <string name="notification_session_text">The floating window is on</string>
     <string name="notification_action_stop">Stop</string>
 

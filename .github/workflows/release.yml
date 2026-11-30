@@ -16,6 +16,8 @@ concurrency:
 
 jobs:
   release:
+    # This workflow publishes the original project's identity and certificate. Custom forks build separately.
+    if: github.repository == 'olerast67/voice-teleprompter-android'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     permissions:
