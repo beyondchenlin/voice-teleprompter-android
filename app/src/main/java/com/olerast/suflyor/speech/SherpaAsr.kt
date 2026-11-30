@@ -264,6 +264,6 @@ internal fun hotwordList(lang: SpeechLang, words: List<String>): String {
 internal fun recognitionHotwords(lang: SpeechLang, words: List<String>, scriptHints: Boolean, voiceCommands: Boolean): String {
     val script = if (scriptHints) hotwordList(lang, words).split('/').filter { it.isNotEmpty() } else emptyList()
     if (lang != SpeechLang.ZH || !voiceCommands) return script.joinToString("/")
-    val commands = ChineseVoiceCommands.restartPhrases + "欧了"
+    val commands = ChineseVoiceCommands.restartPhrases + ChineseVoiceCommands.WAKE_PHRASE
     return (script.filterNot { it in commands } + commands.map { "$it :3.0" }).joinToString("/")
 }

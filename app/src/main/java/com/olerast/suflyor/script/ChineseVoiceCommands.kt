@@ -4,11 +4,12 @@ package com.olerast.suflyor.script
 
 /** Command tolerance is deliberately separate from fuzzy script alignment. */
 internal object ChineseVoiceCommands {
-    val restartPhrases = listOf(
-        "欧了重新开始", "欧了从新开始", "欧了重新来", "欧了从新来", "欧了从头开始", "欧了返回开始",
+    const val WAKE_PHRASE = "好的"
+    private val actions = listOf(
+        "重新开始", "从新开始", "重新来", "从新来", "从头开始", "返回开始",
     )
-    private val wakes = listOf("欧了", "欧乐", "欧勒", "哦了", "噢了")
-    private val actions = restartPhrases.map { it.drop(2) }.distinct()
+    val restartPhrases = actions.map { WAKE_PHRASE + it }
+    private val wakeLength = WAKE_PHRASE.length
     private val sounds = mapOf(
         "重" to "chong", "从" to "cong", "新" to "xin", "开" to "kai", "始" to "shi",
         "来" to "lai", "头" to "tou", "返" to "fan", "回" to "hui",
@@ -32,15 +33,16 @@ internal object ChineseVoiceCommands {
     }
 
     private fun hits(words: List<String>, pronunciation: (String) -> String?): List<Hit> = words.indices.mapNotNull { start ->
-        if (start + 2 > words.size) return@mapNotNull null
-        val wake = words.subList(start, start + 2).joinToString("")
-        if (wake !in wakes) return@mapNotNull null
+        if (start + wakeLength > words.size) return@mapNotNull null
+        // This common phrase requires its exact spelling; action homophones must never broaden the wake phrase.
+        val wake = words.subList(start, start + wakeLength).joinToString("")
+        if (wake != WAKE_PHRASE) return@mapNotNull null
         actions.firstNotNullOfOrNull { action ->
-            val end = start + 2 + action.length
+            val end = start + wakeLength + action.length
             if (end > words.size) null else {
-                val heard = words.subList(start + 2, end)
+                val heard = words.subList(start + wakeLength, end)
                 if (!actionMatches(heard, action, pronunciation)) null
-                else Hit(start, end, wake == "欧了" && heard.joinToString("") == action)
+                else Hit(start, end, heard.joinToString("") == action)
             }
         }
     }
@@ -70,7 +72,12 @@ internal object ChineseVoiceCommands {
         }
 
         fun consume(words: List<String>, isFinal: Boolean, now: Long): Decision {
-            if (previous.isEmpty() && (now < carryAt || now - carryAt > 2000L)) carry = emptyList()
+            // A partial in progress must not extend a wake phrase carried from an earlier final.
+            // Once handled, keep that prefix only to strip/deduplicate the same growing utterance.
+            if (carry.isNotEmpty() && handled == 0 && (now < carryAt || now - carryAt > 2000L)) {
+                carry = emptyList()
+                clearUtterance()
+            }
             val prefix = carry.size
             val combined = carry + words
             val found = hits(combined, pronunciation)
@@ -97,12 +104,12 @@ internal object ChineseVoiceCommands {
                 val minStart = found.lastOrNull()?.end ?: 0
                 val start = (minStart until combined.size).firstOrNull { index ->
                     val suffix = combined.drop(index)
-                    wakes.any { wake -> actions.any { action ->
-                        val phrase = wake + action
+                    actions.any { action ->
+                        val phrase = WAKE_PHRASE + action
                         suffix.size < phrase.length &&
-                            suffix.take(2).joinToString("") == wake.take(minOf(2, suffix.size)) &&
-                            (suffix.size <= 2 || actionMatches(suffix.drop(2), action, pronunciation))
-                    } }
+                            suffix.take(wakeLength).joinToString("") == WAKE_PHRASE.take(minOf(wakeLength, suffix.size)) &&
+                            (suffix.size <= wakeLength || actionMatches(suffix.drop(wakeLength), action, pronunciation))
+                    }
                 }
                 carry = start?.let { combined.drop(it) } ?: emptyList()
                 if (start == null || start >= prefix) carryAt = now

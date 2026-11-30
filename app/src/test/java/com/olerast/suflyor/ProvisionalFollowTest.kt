@@ -41,7 +41,7 @@ class ProvisionalFollowTest {
         val back = t.onTranscript("今天介绍手", false, 200, confidence = 0.5f)
         assertNull(back.provisionalPosition)
         t.silence()
-        val command = t.onTranscript("欧了重新开始", true, 300)
+        val command = t.onTranscript("好的重新开始", true, 300)
         assertEquals(0, command.position)
         assertNull(command.provisionalPosition)
     }

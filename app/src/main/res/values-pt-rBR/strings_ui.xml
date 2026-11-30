@@ -219,6 +219,6 @@
     <string name="settings_ready_pack_hint">A versão leve precisa do pacote de fala do seu idioma</string>
     <string name="library_setup_progress_lite" tools:ignore="PluralsCandidate">%1$d de %2$d concluídos: precisa do microfone, do serviço do BK 提词器 e de um pacote de fala</string>
     <string name="settings_chinese_commands_title">Comandos de voz em chinês</string>
-    <string name="settings_chinese_commands_hint">No modo de voz em chinês, diga “欧了重新开始” para voltar ao início. Quando desativado, a frase é tratada como texto do roteiro.</string>
+    <string name="settings_chinese_commands_hint">No modo de voz em chinês, diga “好的重新开始” para voltar ao início. Quando desativado, a frase é tratada como texto do roteiro.</string>
     <string name="settings_about_upstream">Baseado no Suflyor de olerast67. As melhorias em chinês usam o trabalho de MeiQianDaRen; os créditos originais e de terceiros foram mantidos.</string>
 </resources>

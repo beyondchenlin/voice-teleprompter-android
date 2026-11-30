@@ -202,6 +202,6 @@
     <string name="settings_ready_pack_hint">精简版需要先安装朗读语言对应的语音包</string>
     <string name="library_setup_progress_lite" tools:ignore="PluralsCandidate">已完成 %1$d / %2$d 项：需要麦克风权限、提词器服务和语音语言包</string>
     <string name="settings_chinese_commands_title">中文语音口令</string>
-    <string name="settings_chinese_commands_hint">中文语音模式下，说“欧了重新开始”返回稿件开头。关闭后，这句话按正文处理。</string>
+    <string name="settings_chinese_commands_hint">中文语音模式下，说“好的重新开始”返回稿件开头。关闭后，这句话按正文处理。</string>
     <string name="settings_about_upstream">基于 Suflyor（上游提词器）开发，原作者 olerast67（上游维护者）。中文增强参考 MeiQianDaRen（中文参考版本维护者），保留原项目与第三方署名。</string>
 </resources>

@@ -80,7 +80,8 @@ internal class ChineseAlignment(
     }
 
     fun consume(text: String, isFinal: Boolean, nowMs: Long, speechActive: Boolean = true, confidence: Float? = null): Result {
-        val utterance = ChineseNorm.words(text).filter { ChineseNorm.isHan(it) && it !in ChineseNorm.FILLERS }.takeLast(512)
+        // Preserve intervening words for command detection: deleting a filler or foreign word could manufacture a command.
+        val utterance = ChineseNorm.words(text).takeLast(512)
         val command = if (voiceCommandsEnabled) commands.consume(utterance, isFinal, nowMs) else ChineseVoiceCommands.Detector.Decision()
         val restarted = command.restart
         if (restarted) resetProgress(0)
@@ -98,7 +99,7 @@ internal class ChineseAlignment(
             return Result(if (cursor >= indices.size) total else indices[cursor], 0, "low acoustic confidence")
         }
         // Keep stripping the command as its partial grows; the matching final must not restart twice.
-        val raw = utterance.drop(command.strip)
+        val raw = utterance.drop(command.strip).filter { ChineseNorm.isHan(it) && it !in ChineseNorm.FILLERS }
         val retracting = !isFinal && raw.size < longestPartial.size && raw == longestPartial.take(raw.size)
         if (ignoredPrefix.isNotEmpty() && raw.take(ignoredPrefix.size) != ignoredPrefix) ignoredPrefix = emptyList()
         val heard = raw.drop(ignoredPrefix.size)

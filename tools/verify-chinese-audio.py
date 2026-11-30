@@ -47,10 +47,25 @@ SAMPLE_SHA256 = {
 # construct controlled script hints, never as accuracy ground truth.
 OFFICIAL_SCRIPT = {"0.wav": "对我做了介绍那么我想说的是大家如果对我的研究感兴趣"}
 DOCUMENTATION_URL = "https://k2-fsa.github.io/sherpa/onnx/pretrained_models/online-transducer/zipformer-transducer-models.html"
-RESTART_PHRASES = (
-    "欧了重新开始", "欧了从新开始", "欧了重新来", "欧了从新来", "欧了从头开始", "欧了返回开始",
-)
+COMMAND_SOURCE = Path(__file__).resolve().parents[1] / "app/src/main/java/com/olerast/suflyor/script/ChineseVoiceCommands.kt"
 MODES = ("off", "commands_only", "script_and_commands")
+
+
+def command_definition() -> tuple[str, tuple[str, ...]]:
+    """Use the app's canonical wake phrase/actions; fail if their source structure changes."""
+    source = COMMAND_SOURCE.read_text(encoding="utf-8")
+    wake = re.search(r'\bconst val WAKE_PHRASE\s*=\s*"([^"\\]+)"', source)
+    action_list = re.search(r'\bprivate val actions\s*=\s*listOf\s*\((.*?)\)', source, re.DOTALL)
+    if not wake or not action_list:
+        raise ValueError("Cannot read the app's Chinese voice command definition")
+    phrase = wake.group(1)
+    actions = tuple(re.findall(r'"([^"\\]+)"', action_list.group(1)))
+    if not actions or not all(re.fullmatch(r"[\u3400-\u9fff]+", value) for value in (phrase, *actions)):
+        raise ValueError("Expected literal Han-only wake phrase and actions")
+    return phrase, tuple(phrase + action for action in actions)
+
+
+WAKE_PHRASE, RESTART_PHRASES = command_definition()
 
 
 def sha256(path: Path) -> str:
@@ -113,7 +128,7 @@ def script_phrases(text: str) -> list[str]:
 def hotwords_for(mode: str, script: str) -> str:
     if mode == "off":
         return ""
-    commands = (*RESTART_PHRASES, "欧了")
+    commands = (*RESTART_PHRASES, WAKE_PHRASE)
     phrases = script_phrases(script) if mode == "script_and_commands" else []
     # Match recognitionHotwords() in SherpaAsr.kt, including per-command scores.
     return "/".join([phrase for phrase in phrases if phrase not in commands] +
@@ -223,6 +238,7 @@ def main() -> None:
     }
     source = root / "app/src/main/java/com/olerast/suflyor/speech/SherpaAsr.kt"
     report["android_speech_source_sha256"] = sha256(source)
+    report["android_command_source_sha256"] = sha256(COMMAND_SOURCE)
     for name in SAMPLE_SHA256:
         baseline = replay(args.model_dir, args.audio_dir / name, "off", "")
         report["runs"].append(baseline)

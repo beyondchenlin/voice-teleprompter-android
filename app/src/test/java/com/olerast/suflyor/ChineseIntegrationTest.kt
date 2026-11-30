@@ -55,7 +55,7 @@ class ChineseIntegrationTest {
     }
 
     @Test fun disablingCommandsReadsTheirWordsAsOrdinaryManuscript() {
-        val text = "今天演示欧了重新开始随后继续说明"
+        val text = "今天演示好的重新开始随后继续说明"
         val m = model(text)
         val tracker = ScriptTracker(m.tokens, m.lang, voiceCommandsEnabled = false)
         for (end in 1..text.length) {
@@ -65,15 +65,28 @@ class ChineseIntegrationTest {
         assertEquals(m.spokenTokens, tracker.onTranscript(text, true, 5000).position)
     }
 
+    @Test fun legacyWakeWordsAreOrdinaryManuscriptEvenWithCommandsEnabled() {
+        for (wake in listOf("欧了", "欧乐", "欧勒", "哦了", "噢了")) {
+            val text = "今天演示${wake}重新开始随后继续说明"
+            val m = model(text)
+            val tracker = ScriptTracker(m.tokens, m.lang, voiceCommandsEnabled = true)
+            for (end in 1..text.length) {
+                val result = tracker.onTranscript(text.take(end), false, end * 100L)
+                assertFalse(wake, result.reason.startsWith("restart"))
+            }
+            assertEquals(wake, m.spokenTokens, tracker.onTranscript(text, true, 5000).position)
+        }
+    }
+
     @Test fun changingTheCommandSettingClearsAnUnfinishedWakePhrase() {
         val m = model("今天我们介绍手机拍摄的方法")
         val t = ScriptTracker(m.tokens, m.lang)
         t.reset(t.size)
-        t.onTranscript("欧了", true, 100)
+        t.onTranscript("好的", true, 100)
         t.setVoiceCommandsEnabled(false)
         t.setVoiceCommandsEnabled(true)
         assertEquals(t.size, t.onTranscript("重新开始", true, 500).position)
-        assertEquals(0, t.onTranscript("欧了重新开始", true, 700).position)
+        assertEquals(0, t.onTranscript("好的重新开始", true, 700).position)
     }
 
     @Test fun aDifferentObservationConfirmsRetakesWithoutATimer() {
@@ -95,7 +108,7 @@ class ChineseIntegrationTest {
         t.onTranscript("今天我们", false, 100)
         t.reset(t.position)
         assertNull(t.confirmRetake(1000))
-        t.onTranscript("欧了", true, 1100)
+        t.onTranscript("好的", true, 1100)
         t.reset(t.position)
         assertEquals(t.size, t.onTranscript("重新开始", true, 1200).position)
     }

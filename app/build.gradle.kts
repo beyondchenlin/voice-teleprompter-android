@@ -29,8 +29,8 @@ android {
         applicationId = "com.beyondchenlin.teleprompter"
         minSdk = 29
         targetSdk = 36
-        versionCode = 10000
-        versionName = "1.0.0"
+        versionCode = 10001
+        versionName = "1.0.1"
         ndk {
             abiFilters += "arm64-v8a"
         }
@@ -61,6 +61,8 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
+            // Keep the supplied brand image byte-for-byte intact in both release variants.
+            isCrunchPngs = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.findByName("release")
         }

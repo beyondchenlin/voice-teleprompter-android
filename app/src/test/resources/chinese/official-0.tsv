@@ -1,8 +1,9 @@
-# Actual native sherpa-onnx 1.13.8 recognition events; generated 2026-11-30.
+# Actual native sherpa-onnx 1.13.8 recognition events; regenerated for version 1.0.1 on 2026-11-30.
 # Source: https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/blob/204ad334e2e683fd295359930cc16fc0432a23ac/test_wavs/0.wav
 # Model revision: 204ad334e2e683fd295359930cc16fc0432a23ac
 # Audio SHA-256: 668bf8df51a10027b84d5d8816a1ce11ae93545538dc05cfe2aa6811d399c250
-# Decoder: modified_beam_search, cjkchar, script hints and voice-command hints enabled.
+# Command source SHA-256: d862dbd56b5d6ac89c4dd393646538424ee8975e4bbff04028c8e451c80dbc65
+# Decoder: modified_beam_search, cjkchar, script hints and voice-command hints enabled; canonical wake phrase: 好的.
 # Official transcript: 对我做了介绍那么我想说的是大家如果对我的研究感兴趣
 # Columns: audio milliseconds, final result, recognized utterance. This is an audio replay, not a device microphone test.
 800	false	对

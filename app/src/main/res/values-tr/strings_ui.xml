@@ -226,6 +226,6 @@
     <string name="settings_ready_pack_hint">Hafif sürüm, dilinizin konuşma paketine ihtiyaç duyar</string>
     <string name="library_setup_progress_lite" tools:ignore="PluralsCandidate">%2$d adımdan %1$d tanesi tamamlandı: mikrofon, BK 提词器 hizmeti ve bir konuşma paketi gerekiyor</string>
     <string name="settings_chinese_commands_title">Çince sesli komutlar</string>
-    <string name="settings_chinese_commands_hint">Çince ses modunda başa dönmek için “欧了重新开始” deyin. Kapalıyken bu ifade metin olarak işlenir.</string>
+    <string name="settings_chinese_commands_hint">Çince ses modunda başa dönmek için “好的重新开始” deyin. Kapalıyken bu ifade metin olarak işlenir.</string>
     <string name="settings_about_upstream">olerast67 tarafından geliştirilen Suflyor temel alınmıştır. Çince geliştirmeler MeiQianDaRen çalışmasından yararlanır; özgün ve üçüncü taraf atıfları korunmuştur.</string>
 </resources>

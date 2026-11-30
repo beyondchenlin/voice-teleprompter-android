@@ -227,6 +227,6 @@
     <string name="settings_ready_pack_hint">Лёгкой версии нужен пакет речи твоего языка</string>
     <string name="library_setup_progress_lite" tools:ignore="PluralsCandidate">Готово %1$d из %2$d: нужны микрофон, служба «BK 提词器» и пакет речи</string>
     <string name="settings_chinese_commands_title">Китайские голосовые команды</string>
-    <string name="settings_chinese_commands_hint">В китайском голосовом режиме фраза «欧了重新开始» возвращает в начало. Если выключить, фраза читается как текст сценария.</string>
+    <string name="settings_chinese_commands_hint">В китайском голосовом режиме фраза «好的重新开始» возвращает в начало. Если выключить, фраза читается как текст сценария.</string>
     <string name="settings_about_upstream">На основе Suflyor, автор olerast67. Китайские улучшения используют работу MeiQianDaRen; указания авторства сохранены.</string>
 </resources>

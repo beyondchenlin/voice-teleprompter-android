@@ -30,7 +30,7 @@ class ChineseObservationTest {
     @Test fun missingScoresKeepTextAlignmentAndCommandsHaveIndependentConfirmation() {
         val t = tracker()
         assertEquals(6, t.onTranscript(text.take(6), false, 100).position)
-        assertEquals(0, t.onTranscript("欧了重新开始", true, 200, confidence = 0.01f).position)
+        assertEquals(0, t.onTranscript("好的重新开始", true, 200, confidence = 0.01f).position)
     }
 
     @Test fun repeatedPhrasesCannotPullThePointerToTheDistantCopy() {

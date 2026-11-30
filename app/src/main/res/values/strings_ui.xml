@@ -235,6 +235,6 @@
     <string name="settings_ready_pack_hint">The lite version needs the speech pack of your language</string>
     <string name="library_setup_progress_lite" tools:ignore="PluralsCandidate">%1$d of %2$d done: needs the microphone, the BK 提词器 service and a speech pack</string>
     <string name="settings_chinese_commands_title">Chinese voice commands</string>
-    <string name="settings_chinese_commands_hint">In Chinese voice mode, say “欧了重新开始” to return to the beginning. When off, the phrase is treated as script text.</string>
+    <string name="settings_chinese_commands_hint">In Chinese voice mode, say “好的重新开始” to return to the beginning. When off, the phrase is treated as script text.</string>
     <string name="settings_about_upstream">Based on Suflyor by olerast67. Chinese enhancements draw on MeiQianDaRen; original and third-party attributions are retained.</string>
 </resources>
